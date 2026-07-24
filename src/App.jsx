@@ -198,10 +198,11 @@ export default function App() {
   const [fontSize, setFontSize] = useState('base'); // 'sm', 'base', 'lg', 'xl'
   const [toastMessage, setToastMessage] = useState('');
   
-  // PDF Export settings
-  const [exportMode, setExportMode] = useState('all'); // 'all' (complete con renglones) o 'notes-only' (solo escritos)
+  // Estado para alternar páginas en pantallas móviles pequeñas (Android/iPhone)
+  const [mobilePage, setMobilePage] = useState('editor'); // 'program' o 'editor'
   
-  // Intelligent Reflection States
+  // PDF Export settings
+  const [exportMode, setExportMode] = useState('all');
   const [apiLoading, setApiLoading] = useState(false);
   const [apiError, setApiError] = useState(null);
   
@@ -355,6 +356,12 @@ export default function App() {
   const handleDayChange = (dayKey) => {
     setActiveDay(dayKey);
     setSelectedTalk(PROGRAM_DATA[dayKey].talks[0]);
+  };
+
+  const handleTalkSelect = (talk) => {
+    setSelectedTalk(talk);
+    // Al seleccionar discurso en móvil, pasa automáticamente a la hoja de escribir
+    setMobilePage('editor');
   };
 
   const handleNoteChange = (talkId, text) => {
@@ -518,23 +525,23 @@ export default function App() {
           <div className="w-full flex flex-col items-center">
             
             {/* PESTAÑAS CARPETA */}
-            <div className="flex justify-between items-end w-full max-w-5xl px-4 print:hidden">
-              <div className="flex gap-1">
+            <div className="flex justify-between items-end w-full max-w-5xl px-2 sm:px-4 print:hidden">
+              <div className="flex gap-1 overflow-x-auto pb-1 max-w-full">
                 <button
                   onClick={() => handleDayChange('viernes')}
-                  className={`px-4 py-2 text-xs font-bold rounded-t-lg transition-all duration-150 shadow-sm ${activeDay === 'viernes' ? 'bg-emerald-600 text-white h-9 -translate-y-1' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+                  className={`px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold rounded-t-lg transition-all duration-150 shadow-sm whitespace-nowrap ${activeDay === 'viernes' ? 'bg-emerald-600 text-white h-9 -translate-y-1' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
                 >
                   🟢 DÍA 1 (Viernes)
                 </button>
                 <button
                   onClick={() => handleDayChange('sabado')}
-                  className={`px-4 py-2 text-xs font-bold rounded-t-lg transition-all duration-150 shadow-sm ${activeDay === 'sabado' ? 'bg-amber-600 text-white h-9 -translate-y-1' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+                  className={`px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold rounded-t-lg transition-all duration-150 shadow-sm whitespace-nowrap ${activeDay === 'sabado' ? 'bg-amber-600 text-white h-9 -translate-y-1' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
                 >
                   🟡 DÍA 2 (Sábado)
                 </button>
                 <button
                   onClick={() => handleDayChange('domingo')}
-                  className={`px-4 py-2 text-xs font-bold rounded-t-lg transition-all duration-150 shadow-sm ${activeDay === 'domingo' ? 'bg-sky-600 text-white h-9 -translate-y-1' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
+                  className={`px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold rounded-t-lg transition-all duration-150 shadow-sm whitespace-nowrap ${activeDay === 'domingo' ? 'bg-sky-600 text-white h-9 -translate-y-1' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`}
                 >
                   🔵 DÍA 3 (Domingo)
                 </button>
@@ -542,17 +549,34 @@ export default function App() {
 
               <button 
                 onClick={() => setShowPdfGuide(true)}
-                className="mb-1 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-xs font-extrabold flex items-center gap-1.5 transition shadow-md"
+                className="mb-1 bg-indigo-600 hover:bg-indigo-700 text-white px-3 sm:px-4 py-2 rounded-lg text-xs font-extrabold flex items-center gap-1.5 transition shadow-md whitespace-nowrap hidden sm:flex"
               >
-                📥 Descargar Apuntes (.PDF)
+                📥 Descargar (.PDF)
               </button>
             </div>
 
             {/* REALISTIC BINDER CONTAINER */}
-            <div className="w-full max-w-5xl bg-[#4b3525] p-3 sm:p-5 rounded-2xl shadow-2xl border-4 border-amber-950 relative">
-              <div className="absolute top-0 bottom-0 left-1/2 w-4 bg-gradient-to-r from-stone-900/40 via-stone-950/20 to-stone-900/40 transform -translate-x-1/2 z-20 pointer-events-none"></div>
+            <div className="w-full max-w-5xl bg-[#4b3525] p-2 sm:p-4 md:p-5 rounded-2xl shadow-2xl border-2 sm:border-4 border-amber-950 relative">
+              
+              {/* SELECTOR MÓVIL DE HOJAS (Solo visible en pantallas pequeñas) */}
+              <div className="md:hidden flex bg-amber-950/60 p-1 rounded-lg mb-2 gap-1 border border-amber-800/50">
+                <button
+                  onClick={() => setMobilePage('program')}
+                  className={`flex-1 py-1.5 text-center text-xs font-bold rounded transition ${mobilePage === 'program' ? 'bg-amber-500 text-slate-950 shadow' : 'text-amber-200 hover:bg-amber-900/50'}`}
+                >
+                  📋 Ver Programa y Lista
+                </button>
+                <button
+                  onClick={() => setMobilePage('editor')}
+                  className={`flex-1 py-1.5 text-center text-xs font-bold rounded transition ${mobilePage === 'editor' ? 'bg-amber-500 text-slate-950 shadow' : 'text-amber-200 hover:bg-amber-900/50'}`}
+                >
+                  ✏️ Hoja para Escribir
+                </button>
+              </div>
 
-              <div className="grid md:grid-cols-2 bg-[#fdfaf2] rounded-lg shadow-inner relative overflow-hidden min-h-[580px] gap-px border border-stone-400">
+              <div className="absolute top-0 bottom-0 left-1/2 w-4 bg-gradient-to-r from-stone-900/40 via-stone-950/20 to-stone-900/40 transform -translate-x-1/2 z-20 pointer-events-none hidden md:block"></div>
+
+              <div className="grid md:grid-cols-2 bg-[#fdfaf2] rounded-lg shadow-inner relative overflow-hidden min-h-[500px] md:min-h-[580px] gap-px border border-stone-400">
                 <div className="hidden md:flex flex-col justify-around absolute top-6 bottom-6 left-1/2 transform -translate-x-1/2 w-8 z-30 pointer-events-none">
                   {[...Array(9)].map((_, i) => (
                     <div key={i} className="h-6 w-9 rounded-full border-2 border-stone-400 bg-gradient-to-r from-stone-200 via-stone-400 to-stone-300 shadow-md"></div>
@@ -560,31 +584,31 @@ export default function App() {
                 </div>
 
                 {/* --- PÁGINA IZQUIERDA: PROGRAMA --- */}
-                <div className="p-4 sm:p-6 border-r border-stone-300 bg-[#faf6ee] flex flex-col justify-between">
+                <div className={`${mobilePage === 'program' ? 'block' : 'hidden'} md:block p-3 sm:p-5 border-r border-stone-300 bg-[#faf6ee] flex flex-col justify-between`}>
                   <div>
-                    <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center justify-between mb-3">
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${PROGRAM_DATA[activeDay].badgeColor}`}>
                         Asamblea 2026 • {PROGRAM_DATA[activeDay].dayName}
                       </span>
                       <span className="text-[11px] text-stone-500 italic font-semibold">Página {activeDay === 'viernes' ? '1' : activeDay === 'sabado' ? '3' : '5'}</span>
                     </div>
 
-                    <div className="mb-4">
-                      <h2 className="text-lg font-extrabold text-stone-900 leading-tight">
+                    <div className="mb-3">
+                      <h2 className="text-base sm:text-lg font-extrabold text-stone-900 leading-tight">
                         {PROGRAM_DATA[activeDay].theme}
                       </h2>
                       <p className="text-xs text-amber-800 font-semibold mt-1 italic">{PROGRAM_DATA[activeDay].text}</p>
                     </div>
 
-                    <div className="w-full h-24 mb-4 flex items-center justify-center rounded-lg border border-stone-200 bg-white shadow-inner p-2">
-                      <div className="w-20 h-20">
+                    <div className="w-full h-20 sm:h-24 mb-3 flex items-center justify-center rounded-lg border border-stone-200 bg-white shadow-inner p-2">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20">
                         {activeDay === 'viernes' && <SVGIconSet.SpiritualNeeds />}
                         {activeDay === 'sabado' && <SVGIconSet.Generosity />}
                         {activeDay === 'domingo' && <SVGIconSet.HeavenlyVision />}
                       </div>
                       <div className="ml-3 flex-1 text-left">
                         <h4 className="text-xs font-bold text-stone-800 uppercase">Tema Ilustrado</h4>
-                        <p className="text-[11px] text-stone-500 leading-tight">
+                        <p className="text-[10px] sm:text-[11px] text-stone-500 leading-tight">
                           {activeDay === 'viernes' && 'Enfoque en reconocer nuestras necesidades de guía espiritual.'}
                           {activeDay === 'sabado' && 'Dedicación activa a servir y mostrar amor generoso.'}
                           {activeDay === 'domingo' && 'Visualizar la maravillosa recompensa del Reino de Dios.'}
@@ -592,9 +616,9 @@ export default function App() {
                       </div>
                     </div>
 
-                    <div className="space-y-2 max-h-[220px] overflow-y-auto pr-1">
+                    <div className="space-y-2 max-h-[260px] sm:max-h-[220px] overflow-y-auto pr-1">
                       <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block border-b border-stone-200 pb-1">
-                        Discursos del Día (Selecciona para anotar)
+                        Discursos del Día (Toca uno para escribir)
                       </span>
                       <div className="space-y-1">
                         {PROGRAM_DATA[activeDay].talks.map((talk) => {
@@ -603,7 +627,7 @@ export default function App() {
                           return (
                             <button
                               key={talk.id}
-                              onClick={() => setSelectedTalk(talk)}
+                              onClick={() => handleTalkSelect(talk)}
                               className={`w-full text-left p-2 rounded text-xs transition flex items-start gap-2 border ${isSelected ? 'bg-amber-950 text-white border-amber-950 shadow' : 'bg-[#fffdf9] text-stone-700 hover:bg-stone-100 border-stone-200'}`}
                             >
                               <div className="mt-0.5 flex-shrink-0">
@@ -624,13 +648,13 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="text-center text-[10px] text-stone-400 pt-2 border-t border-stone-200">
-                    Sugerencia: Usa el botón "Apoyo inteligente" para complementar tus apuntes.
+                  <div className="text-center text-[10px] text-stone-400 pt-2 border-t border-stone-200 mt-2">
+                    Toca cualquier discurso para abrir directamente su hoja de notas.
                   </div>
                 </div>
 
                 {/* --- PÁGINA DERECHA: APUNTES --- */}
-                <div className="p-4 sm:p-6 bg-white flex flex-col justify-between">
+                <div className={`${mobilePage === 'editor' ? 'block' : 'hidden'} md:block p-3 sm:p-5 bg-white flex flex-col justify-between`}>
                   <div>
                     <div className="flex justify-between items-start mb-2 border-b border-stone-100 pb-2">
                       <div className="flex-1">
@@ -645,7 +669,7 @@ export default function App() {
                       <span className="text-[11px] text-stone-400 italic">Página {activeDay === 'viernes' ? '2' : activeDay === 'sabado' ? '4' : '6'}</span>
                     </div>
 
-                    <div className="flex items-center gap-2 mb-3 bg-stone-50 p-1.5 rounded border border-stone-200">
+                    <div className="flex items-center gap-2 mb-2 bg-stone-50 p-1.5 rounded border border-stone-200">
                       <span className="text-[10px] font-extrabold text-stone-600 uppercase">Orador:</span>
                       <input
                         type="text"
@@ -656,7 +680,7 @@ export default function App() {
                       />
                     </div>
 
-                    <div className="flex flex-wrap justify-between items-center gap-1.5 mb-2 bg-stone-100 p-1 rounded">
+                    <div className="flex flex-wrap justify-between items-center gap-1 mb-2 bg-stone-100 p-1 rounded">
                       <div className="flex gap-1">
                         <button onClick={() => injectText('bold')} className="bg-white hover:bg-stone-200 px-2 py-0.5 rounded text-xs font-bold">B</button>
                         <button onClick={() => injectText('italic')} className="bg-white hover:bg-stone-200 px-2 py-0.5 rounded text-xs italic">I</button>
@@ -681,7 +705,7 @@ export default function App() {
 
                     <div className="relative border border-stone-200 rounded overflow-hidden">
                       {paperStyle === 'ruled' && (
-                        <div className="absolute top-0 bottom-0 left-8 w-px bg-red-300 pointer-events-none"></div>
+                        <div className="absolute top-0 bottom-0 left-7 sm:left-8 w-px bg-red-300 pointer-events-none"></div>
                       )}
                       
                       <textarea
@@ -689,17 +713,17 @@ export default function App() {
                         placeholder="Escribe tus notas, apuntes bíblicos o ideas prácticas aquí..."
                         value={notes[selectedTalk.id] || ''}
                         onChange={(e) => handleNoteChange(selectedTalk.id, e.target.value)}
-                        className={`w-full min-h-[220px] max-h-[260px] p-3 focus:outline-none resize-none leading-loose transition-all duration-150
+                        className={`w-full min-h-[350px] sm:min-h-[280px] md:min-h-[230px] max-h-[500px] p-3 focus:outline-none resize-y leading-loose transition-all duration-150
                           ${fontSize === 'sm' ? 'text-xs' : fontSize === 'base' ? 'text-sm' : fontSize === 'lg' ? 'text-base' : 'text-lg'}
-                          ${paperStyle === 'ruled' ? 'bg-[#fcfbf7] bg-[linear-gradient(#e5e7eb_1px,_transparent_1px)] bg-[size:100%_2rem] pl-10' : paperStyle === 'grid' ? 'bg-[#fcfbf7] bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),_linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] bg-[size:1.5rem_1.5rem] pl-4' : 'bg-[#fffdfa] pl-4'}`}
+                          ${paperStyle === 'ruled' ? 'bg-[#fcfbf7] bg-[linear-gradient(#e5e7eb_1px,_transparent_1px)] bg-[size:100%_2rem] pl-8 sm:pl-10' : paperStyle === 'grid' ? 'bg-[#fcfbf7] bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),_linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] bg-[size:1.5rem_1.5rem] pl-4' : 'bg-[#fffdfa] pl-4'}`}
                       />
                     </div>
                   </div>
 
-                  <div className="mt-4 pt-2 border-t border-stone-200 flex justify-between items-center text-[11px] text-stone-500">
+                  <div className="mt-2 pt-2 border-t border-stone-200 flex justify-between items-center text-[11px] text-stone-500">
                     <div className="flex gap-2">
                       <span>Papel:</span>
-                      <button onClick={() => setPaperStyle('ruled')} className={`underline ${paperStyle === 'ruled' && 'font-bold text-amber-800'}`}>Renglon</button>
+                      <button onClick={() => setPaperStyle('ruled')} className={`underline ${paperStyle === 'ruled' && 'font-bold text-amber-800'}`}>Renglón</button>
                       <button onClick={() => setPaperStyle('grid')} className={`underline ${paperStyle === 'grid' && 'font-bold text-amber-800'}`}>Cuadrícula</button>
                       <button onClick={() => setPaperStyle('blank')} className={`underline ${paperStyle === 'blank' && 'font-bold text-amber-800'}`}>Blanco</button>
                     </div>
