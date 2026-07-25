@@ -12,13 +12,27 @@ const PROGRAM_DATA = {
     accentColor: 'emerald',
     illustration: 'spiritual-needs',
     talks: [
-      { id: 'v1', time: '9:20 AM', title: 'Video musical e introducción al día', verse: 'Salmo 119:105' },
-      { id: 'v2', time: '9:30 AM', title: 'Discurso del Presidente: ¿Es realista la idea de ser felices para siempre?', verse: 'Salmo 144:15' },
-      { id: 'v3', time: '10:00 AM', title: 'Serie de discursos: Por qué Jehová y Jesús quieren que seamos felices', subTalks: ['La felicidad es parte de la personalidad de Jehová', 'Jesús disfrutó haciendo feliz a su Padre', 'El espíritu santo produce verdadero gozo en nosotros'] },
-      { id: 'v4', time: '11:10 AM', title: 'Producción audiovisual: Las buenas noticias según Jesús - Episodio 4', verse: 'Marcos 1:1' },
-      { id: 'v5', time: '1:40 PM', title: 'Serie de discursos: Satisfechos con lo que Jehová provee', subTalks: ['El alimento espiritual diario', 'La entrañable hermandad mundial', 'El privilegio de la oración sincera'] },
-      { id: 'v6', time: '2:50 PM', title: '¿Por qué nos hace felices dar a conocer las buenas noticias?', verse: 'Romanos 1:16' },
-      { id: 'v7', time: '3:30 PM', title: 'Discurso final del viernes: Cómo cuidar nuestra espiritualidad en un mundo lleno de distracciones', verse: 'Filipenses 1:10' }
+      { id: 'v1', time: '9:20 AM', title: 'Video musical y cántico 160 con oración' },
+      { id: 'v2', time: '9:40 AM', title: 'Discurso del Presidente: ¿Es realista la idea de ser felices para siempre?', verse: 'Salmo 16:11; 100:2' },
+      { id: 'v3', time: '10:10 AM', title: 'Producción audiovisual: Las buenas noticias según Jesús - Episodio 4 "Para eso he venido"', verse: 'Mateo 4:23-25; 8:1-4, 14-17; 9:1-17; 12:1-21; Marcos 1:21-3:19; Lucas 4:31-44; 5:12-6:16; Juan 5:1-47' },
+      { id: 'v4', time: '11:05 AM', title: 'Cántico 17 y anuncios' },
+      
+      // Serie de Discursos 1 - Viernes Mañana
+      { id: 'v5_1', time: '11:15 AM', title: 'Serie de discursos: ¡Las profecías sobre el Mesías se cumplieron! — "Él mismo tomó nuestras enfermedades"', verse: 'Mateo 8:16, 17; Salmo 32:1, 2; Isaías 53:4, 5', isSeries: true, seriesTitle: '¡Las profecías sobre el Mesías se cumplieron!' },
+      { id: 'v5_2', time: '11:30 AM', title: 'Serie de discursos: ¡Las profecías sobre el Mesías se cumplieron! — "No discutirá"', verse: 'Mateo 12:15-21; Isaías 42:1-4', isSeries: true, seriesTitle: '¡Las profecías sobre el Mesías se cumplieron!' },
+      { id: 'v5_3', time: '11:50 AM', title: 'Serie de discursos: ¡Las profecías sobre el Mesías se cumplieron! — "Nunca les hablaba sin utilizar alguna comparación"', verse: 'Mateo 13:34, 35; Salmo 78:2', isSeries: true, seriesTitle: '¡Las profecías sobre el Mesías se cumplieron!' },
+      
+      { id: 'v6', time: '12:10 PM', title: 'Cántico 14 e intermedio' },
+      { id: 'v7', time: '1:35 PM', title: 'Video musical y cántico 23' },
+      { id: 'v8', time: '1:50 PM', title: '¿Qué enseñó Jesús sobre el sábado?', verse: 'Mateo 12:1-14; Juan 5:1-17' },
+      
+      // Serie de Discursos 2 - Viernes Tarde
+      { id: 'v9_1', time: '2:10 PM', title: 'Serie de discursos: Imitemos a los que sirvieron a Jesús — Los apóstoles', verse: 'Lucas 6:13, 15, 16', isSeries: true, seriesTitle: 'Imitemos a los que sirvieron a Jesús' },
+      { id: 'v9_2', time: '2:30 PM', title: 'Serie de discursos: Imitemos a los que sirvieron a Jesús — Muchas mujeres', verse: 'Mateo 27:55; Marcos 15:40; Lucas 8:1-3', isSeries: true, seriesTitle: 'Imitemos a los que sirvieron a Jesús' },
+      
+      { id: 'v10', time: '2:50 PM', title: 'Cántico 76 y anuncios' },
+      { id: 'v11', time: '3:00 PM', title: '“Felices los que lavan sus túnicas largas”', verse: 'Apocalipsis 7:9, 10, 13-15; 22:14; Juan 5:24-29' },
+      { id: 'v12', time: '3:30 PM', title: 'Cántico 155 y oración de conclusión' }
     ]
   },
   sabado: {
@@ -32,14 +46,36 @@ const PROGRAM_DATA = {
     accentColor: 'amber',
     illustration: 'generosity',
     talks: [
-      { id: 's1', time: '9:20 AM', title: 'Video musical y cántico inicial', verse: 'Salmo 100:2' },
-      { id: 's2', time: '9:30 AM', title: '“Él tomó la palabra y se puso a enseñarles”', verse: 'Mateo 5:1, 2' },
-      { id: 's3', time: '9:50 AM', title: 'Serie de discursos: El secreto de la felicidad eterna revelado en el Sermón del Monte', subTalks: ['Felices los compasivos', 'Felices los de corazón puro', 'Felices los que trabajan por la paz'] },
-      { id: 's4', time: '11:00 AM', title: 'Producción audiovisual: Las buenas noticias según Jesús - Episodio 5', verse: 'Lucas 6:20' },
-      { id: 's5', time: '11:45 AM', title: 'Discurso de Bautismo: Dedique su vida a Jehová y sea verdaderamente feliz', verse: 'Mateo 16:24' },
-      { id: 's6', time: '1:40 PM', title: 'Serie de discursos: Mostremos amor generoso para ser felices', subTalks: ['Compartiendo nuestros recursos', 'Dando nuestro tiempo y energías', 'Perdonando con generosidad de corazón'] },
-      { id: 's7', time: '2:50 PM', title: 'Cómo preparar a nuestros hijos para una vida de felicidad duradera', verse: 'Proverbios 22:6' },
-      { id: 's8', time: '3:30 PM', title: 'Discurso final del sábado: Hagamos del servicio a Dios nuestro mayor deleite', verse: 'Salmo 37:4' }
+      { id: 's1', time: '9:20 AM', title: 'Video musical y cántico 111 con oración' },
+      { id: 's2', time: '9:40 AM', title: '“Él tomó la palabra y se puso a enseñarles”', verse: 'Mateo 5:1, 2' },
+      { id: 's3', time: '9:50 AM', title: 'Producción audiovisual: Las buenas noticias según Jesús - Episodio 5 "Impactados con su manera de enseñar"', verse: 'Mateo 5:3-7:29; Lucas 6:17-49' },
+      { id: 's4', time: '10:25 AM', title: 'Cántico 89 y anuncios' },
+      { id: 's5', time: '10:35 AM', title: 'Cuatro enemigos de la felicidad', verse: 'Lucas 6:24-26' },
+      { id: 's6', time: '10:50 AM', title: '¿Puede ver el principio detrás de la ley?', verse: 'Mateo 5:17-48' },
+      
+      // Serie de Discursos 1 - Sábado Mañana
+      { id: 's7_1', time: '11:15 AM', title: 'Serie de discursos: Lecciones sobre la tierra en la que vivió Jesús — La sal y la luz', verse: 'Mateo 5:13-16', isSeries: true, seriesTitle: 'Lecciones sobre la tierra en la que vivió Jesús' },
+      { id: 's7_2', time: '11:28 AM', title: 'Serie de discursos: Lecciones sobre la tierra en la que vivió Jesús — Las plantas y los animales', verse: 'Génesis 1:28, 29; Mateo 6:19, 26, 28; 7:6, 10, 15, 16', isSeries: true, seriesTitle: 'Lecciones sobre la tierra en la que vivió Jesús' },
+      
+      { id: 's8', time: '11:40 AM', title: 'Discurso de Bautismo: “Tu Padre, que mira en secreto, te lo pagará”', verse: 'Mateo 6:6' },
+      { id: 's9', time: '12:10 PM', title: 'Cántico 51 e intermedio' },
+      { id: 's10', time: '1:35 PM', title: 'Video musical y cántico 125' },
+      
+      // Serie de Discursos 2 - Sábado Tarde (Las Bienaventuranzas / Felices...)
+      { id: 's11_1', time: '1:50 PM', title: 'Serie: Felices... los que reconocen sus necesidades espirituales', verse: 'Mateo 5:3', isSeries: true, seriesTitle: 'Serie de discursos: Felices...' },
+      { id: 's11_2', time: '2:00 PM', title: 'Serie: Felices... los que se lamentan', verse: 'Mateo 5:4', isSeries: true, seriesTitle: 'Serie de discursos: Felices...' },
+      { id: 's11_3', time: '2:10 PM', title: 'Serie: Felices... los que son apacibles', verse: 'Mateo 5:5', isSeries: true, seriesTitle: 'Serie de discursos: Felices...' },
+      { id: 's11_4', time: '2:20 PM', title: 'Serie: Felices... los que tienen hambre y sed de justicia', verse: 'Mateo 5:6', isSeries: true, seriesTitle: 'Serie de discursos: Felices...' },
+      { id: 's11_5', time: '2:30 PM', title: 'Serie: Felices... los que son misericordiosos', verse: 'Mateo 5:7', isSeries: true, seriesTitle: 'Serie de discursos: Felices...' },
+      { id: 's11_6', time: '2:40 PM', title: 'Serie: Felices... los que tienen un corazón puro', verse: 'Mateo 5:8', isSeries: true, seriesTitle: 'Serie de discursos: Felices...' },
+      { id: 's11_7', time: '2:50 PM', title: 'Serie: Felices... los que fomentan la paz', verse: 'Mateo 5:9', isSeries: true, seriesTitle: 'Serie de discursos: Felices...' },
+      { id: 's11_8', time: '3:00 PM', title: 'Serie: Felices... los que han sido perseguidos por causa de la justicia', verse: 'Mateo 5:10', isSeries: true, seriesTitle: 'Serie de discursos: Felices...' },
+      { id: 's11_9', time: '3:10 PM', title: 'Serie: Felices... ustedes cuando la gente los insulte', verse: 'Mateo 5:11, 12', isSeries: true, seriesTitle: 'Serie de discursos: Felices...' },
+      
+      { id: 's12', time: '3:20 PM', title: 'Cántico 81 y anuncios' },
+      { id: 's13', time: '3:30 PM', title: '¿Por qué se angustian?', verse: 'Mateo 6:19-33' },
+      { id: 's14', time: '3:55 PM', title: '“Entren por la puerta angosta”', verse: 'Mateo 7:1-5, 12-14, 16-18, 24-27' },
+      { id: 's15', time: '4:30 PM', title: 'Cántico 21 y oración de conclusión' }
     ]
   },
   domingo: {
@@ -53,99 +89,32 @@ const PROGRAM_DATA = {
     accentColor: 'sky',
     illustration: 'heavenly-vision',
     talks: [
-      { id: 'd1', time: '9:20 AM', title: 'Video musical y cántico inicial', verse: 'Cántico 111' },
-      { id: 'd2', time: '9:30 AM', title: 'Serie de discursos: Lecciones de las comparaciones de Jesús', subTalks: ['Los cuatro tipos de terreno', 'El grano de mostaza y la levadura', 'La perla de gran valor'] },
-      { id: 'd3', time: '11:10 AM', title: 'Discurso Público: ¿Ha encontrado el tesoro de la felicidad verdadera?', verse: 'Mateo 13:44' },
-      { id: 'd4', time: '11:40 AM', title: 'Resumen de La Atalaya', verse: 'Salmo 119:97' },
-      { id: 'd5', time: '1:40 PM', title: 'Producción audiovisual: Las buenas noticias según Jesús - Episodio 6', verse: 'Juan 11:25' },
-      { id: 'd6', time: '2:40 PM', title: '¿Por qué las promesas de la Biblia nos dan una esperanza gozosa?', verse: 'Romanos 12:12' },
-      { id: 'd7', time: '3:15 PM', title: 'Discurso de Clausura: ¡Pronto seremos felices para siempre bajo el Reino de Dios!', verse: 'Apocalipsis 21:4' }
+      { id: 'd1', time: '9:20 AM', title: 'Video musical y cántico 68 con oración' },
+      
+      // Serie de Discursos - Domingo Mañana
+      { id: 'd2_1', time: '9:40 AM', title: 'Serie de discursos: Lecciones de las comparaciones de Jesús — Los cuatro tipos de terreno', verse: 'Mateo 13:18-23', isSeries: true, seriesTitle: 'Lecciones de las comparaciones de Jesús' },
+      { id: 'd2_2', time: '9:55 AM', title: 'Serie de discursos: Lecciones de las comparaciones de Jesús — El trigo y la mala hierba', verse: 'Mateo 13:24-30', isSeries: true, seriesTitle: 'Lecciones de las comparaciones de Jesús' },
+      { id: 'd2_3', time: '10:10 AM', title: 'Serie de discursos: Lecciones de las comparaciones de Jesús — El grano de mostaza', verse: 'Mateo 13:31, 32', isSeries: true, seriesTitle: 'Lecciones de las comparaciones de Jesús' },
+      { id: 'd2_4', time: '10:25 AM', title: 'Serie de discursos: Lecciones de las comparaciones de Jesús — La levadura', verse: 'Mateo 13:33', isSeries: true, seriesTitle: 'Lecciones de las comparaciones de Jesús' },
+      { id: 'd2_5', time: '10:40 AM', title: 'Serie de discursos: Lecciones de las comparaciones de Jesús — La red de pesca', verse: 'Mateo 13:47-50', isSeries: true, seriesTitle: 'Lecciones de las comparaciones de Jesús' },
+      
+      { id: 'd3', time: '11:00 AM', title: 'Cántico 64 y anuncios' },
+      { id: 'd4', time: '11:10 AM', title: 'Discurso Público: ¿Ha encontrado el tesoro?', verse: 'Mateo 13:44-46' },
+      { id: 'd5', time: '11:40 AM', title: 'Resumen de La Atalaya' },
+      { id: 'd6', time: '12:10 PM', title: 'Cántico 140 e intermedio' },
+      { id: 'd7', time: '1:35 PM', title: 'Video musical y cántico 108' },
+      { id: 'd8', time: '1:50 PM', title: 'Producción audiovisual: Las buenas noticias según Jesús - Episodio 6 "¿Eres tú el que tiene que venir?"', verse: 'Mateo 8:5-13; 11:2-30; 12:22-13:53; Marcos 3:19-4:34; Lucas 7:1-8:21' },
+      { id: 'd9', time: '2:35 PM', title: 'Cántico 120 y anuncios' },
+      { id: 'd10', time: '2:45 PM', title: '¿Qué hemos aprendido?' },
+      { id: 'd11', time: '2:55 PM', title: '“Felices los ojos de ustedes, que ven”', verse: 'Mateo 7:1-5; 13:16, 17; Lucas 6:46-49; 10:21; Juan 17:6; Santiago 1:22-25' },
+      { id: 'd12', time: '3:45 PM', title: 'Cántico 163 y oración de conclusión' }
     ]
   }
-};
-
-const SVGIconSet = {
-  CoverArt: () => (
-    <svg viewBox="0 0 500 650" className="w-full h-full object-cover">
-      <defs>
-        <linearGradient id="coverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#1e293b" />
-          <stop offset="50%" stopColor="#0f172a" />
-          <stop offset="100%" stopColor="#020617" />
-        </linearGradient>
-        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#ca8a04" />
-          <stop offset="30%" stopColor="#fef08a" />
-          <stop offset="50%" stopColor="#eab308" />
-          <stop offset="85%" stopColor="#fef9c3" />
-          <stop offset="100%" stopColor="#a16207" />
-        </linearGradient>
-        <linearGradient id="softSun" x1="0%" y1="100%" x2="0%" y2="0%">
-          <stop offset="0%" stopColor="#eab308" stopOpacity="0.1" />
-          <stop offset="100%" stopColor="#ca8a04" stopOpacity="0.4" />
-        </linearGradient>
-      </defs>
-      <rect width="500" height="650" fill="url(#coverGrad)" rx="10" />
-      <rect x="25" y="25" width="450" height="600" fill="none" stroke="url(#goldGrad)" strokeWidth="3" rx="8" opacity="0.8" />
-      <rect x="33" y="33" width="434" height="584" fill="none" stroke="url(#goldGrad)" strokeWidth="1" rx="6" opacity="0.5" />
-      <circle cx="250" cy="320" r="140" fill="url(#softSun)" />
-
-      <g transform="translate(210, 80) scale(0.9)">
-        <rect width="80" height="50" fill="#ffffff" rx="4" />
-        <rect x="2" y="2" width="76" height="46" fill="#4a6b82" rx="3" />
-        <text x="40" y="28" fill="#ffffff" fontSize="18" fontFamily="Georgia, serif" fontWeight="bold" textAnchor="middle">JW</text>
-        <text x="40" y="42" fill="#ffffff" fontSize="10" fontFamily="sans-serif" textAnchor="middle" letterSpacing="1">.ORG</text>
-      </g>
-
-      <text x="250" y="230" fill="url(#goldGrad)" fontSize="20" fontFamily="sans-serif" fontWeight="bold" textAnchor="middle" letterSpacing="4" opacity="0.9">ASAMBLEA REGIONAL</text>
-      <text x="250" y="295" fill="url(#goldGrad)" fontSize="42" fontFamily="Georgia, serif" fontWeight="bold" textAnchor="middle" style={{ filter: 'drop-shadow(0px 4px 10px rgba(0,0,0,0.5))' }}>“Felices</text>
-      <text x="250" y="345" fill="url(#goldGrad)" fontSize="34" fontFamily="Georgia, serif" fontWeight="bold" textAnchor="middle">para siempre”</text>
-      <text x="250" y="390" fill="#94a3b8" fontSize="15" fontFamily="sans-serif" textAnchor="middle" letterSpacing="1">CUADERNO DE APUNTES PERSONAL</text>
-
-      <path d="M 250 430 Q 250 520 220 540" fill="none" stroke="url(#goldGrad)" strokeWidth="2.5" opacity="0.8" strokeLinecap="round" />
-      <path d="M 250 430 Q 220 460 210 440 C 210 420, 235 420, 250 430" fill="url(#goldGrad)" opacity="0.8" />
-      <path d="M 245 460 Q 275 480 280 460 C 280 440, 260 445, 245 460" fill="url(#goldGrad)" opacity="0.8" />
-      <path d="M 238 495 Q 210 510 200 495 C 200 480, 220 485, 238 495" fill="url(#goldGrad)" opacity="0.8" />
-
-      <g transform="translate(210, 560)">
-        <rect width="80" height="26" rx="13" fill="none" stroke="url(#goldGrad)" strokeWidth="1.5" />
-        <text x="40" y="17" fill="url(#goldGrad)" fontSize="13" fontWeight="bold" textAnchor="middle" fontFamily="sans-serif">2026</text>
-      </g>
-    </svg>
-  ),
-  SpiritualNeeds: () => (
-    <svg viewBox="0 0 120 120" className="w-full h-full text-emerald-600">
-      <circle cx="60" cy="60" r="50" fill="#ecfdf5" />
-      <path d="M 30 75 Q 60 65 60 70 Q 60 65 90 75 L 90 35 Q 60 25 60 30 Q 60 25 30 35 Z" fill="#ffffff" stroke="currentColor" strokeWidth="3" />
-      <line x1="60" y1="30" x2="60" y2="70" stroke="currentColor" strokeWidth="3" />
-      <path d="M 60 20 L 60 10 M 45 23 L 38 15 M 75 23 L 82 15" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-    </svg>
-  ),
-  Generosity: () => (
-    <svg viewBox="0 0 120 120" className="w-full h-full text-amber-600">
-      <circle cx="60" cy="60" r="50" fill="#fffbeb" />
-      <path d="M 40 80 Q 60 95 80 80" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-      <path d="M 60 80 Q 60 50 52 35 Q 60 48 68 60" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-      <path d="M 52 45 Q 38 35 42 25 Q 52 30 52 45 Z" fill="currentColor" />
-      <path d="M 62 55 Q 78 45 72 35 Q 62 40 62 55 Z" fill="currentColor" />
-    </svg>
-  ),
-  HeavenlyVision: () => (
-    <svg viewBox="0 0 120 120" className="w-full h-full text-sky-600">
-      <circle cx="60" cy="60" r="50" fill="#f0f9ff" />
-      <path d="M 40 55 L 48 35 L 60 45 L 72 35 L 80 55 Z" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round" />
-      <circle cx="48" cy="35" r="2.5" fill="currentColor" />
-      <circle cx="60" cy="45" r="2.5" fill="currentColor" />
-      <circle cx="72" cy="35" r="2.5" fill="currentColor" />
-      <path d="M 30 75 A 40 40 0 0 1 90 75" fill="none" stroke="currentColor" strokeWidth="3" strokeDasharray="3,3" />
-    </svg>
-  )
 };
 
 const RenderFormattedNotes = ({ text, isPdf = false }) => {
   if (!text || text.trim() === '') {
     if (isPdf) {
-      // Si se exporta el PDF completo vacío, renderiza renglones punteados listos para rellenar a mano
       return (
         <div className="space-y-4 pt-4 pb-2 opacity-60">
           {[...Array(6)].map((_, idx) => (
@@ -166,10 +135,29 @@ const RenderFormattedNotes = ({ text, isPdf = false }) => {
           cleanLine = line.replace(/^[•-]\s*/, '');
         }
         
-        const parts = cleanLine.split(/(\*\*.*?\*\*)/g);
+        // Split by highlights ==color:text== or **bold** or [verses]
+        const parts = cleanLine.split(/(==(?:yellow|green|blue|pink|orange):.*?==|\*\*.*?\*\*|\[.*?\])/g);
         const renderedParts = parts.map((part, pIdx) => {
+          if (part.startsWith('==') && part.endsWith('==')) {
+            const inner = part.slice(2, -2);
+            const colorMatch = inner.match(/^(yellow|green|blue|pink|orange):(.*)$/);
+            if (colorMatch) {
+              const [, color, content] = colorMatch;
+              const colorClasses = {
+                yellow: 'bg-yellow-200 text-yellow-950 px-1 rounded',
+                green: 'bg-emerald-200 text-emerald-950 px-1 rounded',
+                blue: 'bg-sky-200 text-sky-950 px-1 rounded',
+                pink: 'bg-pink-200 text-pink-950 px-1 rounded',
+                orange: 'bg-amber-200 text-amber-950 px-1 rounded'
+              };
+              return <mark key={pIdx} className={colorClasses[color] || 'bg-yellow-200 px-1 rounded'}>{content}</mark>;
+            }
+          }
           if (part.startsWith('**') && part.endsWith('**')) {
             return <strong key={pIdx} className="font-bold">{part.slice(2, -2)}</strong>;
+          }
+          if (part.startsWith('[') && part.endsWith(']')) {
+            return <span key={pIdx} className="text-indigo-600 font-semibold px-0.5">{part}</span>;
           }
           return part;
         });
@@ -195,7 +183,8 @@ export default function App() {
   const [notes, setNotes] = useState({});
   const [speakers, setSpeakers] = useState({});
   const [paperStyle, setPaperStyle] = useState('ruled'); // 'ruled', 'grid', 'blank'
-  const [fontSize, setFontSize] = useState('base'); // 'sm', 'base', 'lg', 'xl'
+  const [fontSize, setFontSize] = useState('base'); // 'sm', 'base', 'lg', 'xl', '2xl'
+  const [fontFamily, setFontFamily] = useState('roboto'); // 'roboto', 'sans', 'serif', 'mono', 'handwriting'
   const [toastMessage, setToastMessage] = useState('');
   
   // Estado para alternar páginas en pantallas móviles pequeñas (Android/iPhone)
@@ -219,14 +208,17 @@ export default function App() {
       const savedNotes = localStorage.getItem('jw_2026_binder_notes');
       const savedSpeakers = localStorage.getItem('jw_2026_binder_speakers');
       const savedPaperStyle = localStorage.getItem('jw_2026_binder_paper');
+      const savedFontFamily = localStorage.getItem('jw_2026_binder_font');
+      const savedFontSize = localStorage.getItem('jw_2026_binder_font_size');
       if (savedNotes) setNotes(JSON.parse(savedNotes));
       if (savedSpeakers) setSpeakers(JSON.parse(savedSpeakers));
       if (savedPaperStyle) setPaperStyle(savedPaperStyle);
+      if (savedFontFamily) setFontFamily(savedFontFamily);
+      if (savedFontSize) setFontSize(savedFontSize);
     } catch (e) {
       console.error('Error al cargar datos locales', e);
     }
 
-    // Load html2pdf from CDN dynamically to bypass compilation limits
     if (!window.html2pdf) {
       const script = document.createElement('script');
       script.src = "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
@@ -238,6 +230,44 @@ export default function App() {
       setPdfLibReady(true);
     }
   }, []);
+
+  const changeFontFamily = (family) => {
+    setFontFamily(family);
+    localStorage.setItem('jw_2026_binder_font', family);
+    showToast(`Fuente: ${family.toUpperCase()}`);
+  };
+
+  const changeFontSize = (size) => {
+    setFontSize(size);
+    localStorage.setItem('jw_2026_binder_font_size', size);
+  };
+
+  const injectText = (format, color = 'yellow') => {
+    const textarea = document.getElementById(`editor-${selectedTalk.id}`);
+    if (!textarea) return;
+
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const text = textarea.value;
+    const selected = text.substring(start, end);
+
+    let formatted = '';
+    switch (format) {
+      case 'bold': formatted = `**${selected || 'texto'}**`; break;
+      case 'italic': formatted = `*${selected || 'texto'}*`; break;
+      case 'bullet': formatted = `\n• ${selected || 'punto clave'}`; break;
+      case 'verse': formatted = ` [${selected || 'Texto Bíblico'}] `; break;
+      case 'highlight': formatted = `==${color}:${selected || 'texto resaltado'}==`; break;
+      default: return;
+    }
+
+    const updatedText = text.substring(0, start) + formatted + text.substring(end);
+    handleNoteChange(selectedTalk.id, updatedText);
+    setTimeout(() => {
+      textarea.focus();
+      textarea.setSelectionRange(start + formatted.length, start + formatted.length);
+    }, 50);
+  };
 
   const downloadDirectPDF = () => {
     if (!window.html2pdf) {
@@ -251,7 +281,6 @@ export default function App() {
 
     const element = printAreaRef.current;
     
-    // Configuración robusta de html2pdf
     const opt = {
       margin:       [0.4, 0.4, 0.4, 0.4],
       filename:     exportMode === 'all' ? 'Cuaderno_Asamblea_2026_Completo.pdf' : 'Mis_Apuntes_Asamblea_2026.pdf',
@@ -260,14 +289,13 @@ export default function App() {
         scale: 2, 
         useCORS: true, 
         letterRendering: true,
-        scrollY: 0, // Soluciona bug de desplazamiento por scroll
+        scrollY: 0,
         scrollX: 0
       },
       jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' },
       pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
     };
 
-    // Lanzar renderizado nativo
     window.html2pdf().from(element).set(opt).save()
       .then(() => {
         setPdfGenerating(false);
@@ -360,7 +388,6 @@ export default function App() {
 
   const handleTalkSelect = (talk) => {
     setSelectedTalk(talk);
-    // Al seleccionar discurso en móvil, pasa automáticamente a la hoja de escribir
     setMobilePage('editor');
   };
 
@@ -381,32 +408,6 @@ export default function App() {
   const showToast = (msg) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(''), 2000);
-  };
-
-  const injectText = (format) => {
-    const textarea = document.getElementById(`editor-${selectedTalk.id}`);
-    if (!textarea) return;
-
-    const start = textarea.selectionStart;
-    const end = textarea.selectionEnd;
-    const text = textarea.value;
-    const selected = text.substring(start, end);
-
-    let formatted = '';
-    switch (format) {
-      case 'bold': formatted = `**${selected || 'texto'}**`; break;
-      case 'italic': formatted = `*${selected || 'texto'}*`; break;
-      case 'bullet': formatted = `\n• ${selected || 'punto clave'}`; break;
-      case 'verse': formatted = ` [${selected || 'Texto Bíblico'}] `; break;
-      default: return;
-    }
-
-    const updatedText = text.substring(0, start) + formatted + text.substring(end);
-    handleNoteChange(selectedTalk.id, updatedText);
-    setTimeout(() => {
-      textarea.focus();
-      textarea.setSelectionRange(start + formatted.length, start + formatted.length);
-    }, 50);
   };
 
   const getAIReflection = async (title) => {
@@ -451,6 +452,15 @@ export default function App() {
     localStorage.removeItem('jw_2026_binder_speakers');
     setShowResetConfirm(false);
     showToast('¡Se han borrado todos tus apuntes!');
+  };
+
+  // Class dictionary for dynamic font families
+  const fontFamilyClasses = {
+    roboto: 'font-sans [font-family:Roboto,sans-serif]',
+    sans: 'font-sans',
+    serif: 'font-serif',
+    mono: 'font-mono',
+    handwriting: '[font-family:cursive]'
   };
 
   return (
@@ -558,7 +568,7 @@ export default function App() {
             {/* REALISTIC BINDER CONTAINER */}
             <div className="w-full max-w-5xl bg-[#4b3525] p-2 sm:p-4 md:p-5 rounded-2xl shadow-2xl border-2 sm:border-4 border-amber-950 relative">
               
-              {/* SELECTOR MÓVIL DE HOJAS (Solo visible en pantallas pequeñas) */}
+              {/* SELECTOR MÓVIL DE HOJAS */}
               <div className="md:hidden flex bg-amber-950/60 p-1 rounded-lg mb-2 gap-1 border border-amber-800/50">
                 <button
                   onClick={() => setMobilePage('program')}
@@ -600,15 +610,15 @@ export default function App() {
                       <p className="text-xs text-amber-800 font-semibold mt-1 italic">{PROGRAM_DATA[activeDay].text}</p>
                     </div>
 
-                    <div className="w-full h-20 sm:h-24 mb-3 flex items-center justify-center rounded-lg border border-stone-200 bg-white shadow-inner p-2">
-                      <div className="w-16 h-16 sm:w-20 sm:h-20">
+                    <div className="w-full h-16 sm:h-20 mb-3 flex items-center justify-center rounded-lg border border-stone-200 bg-white shadow-inner p-2">
+                      <div className="w-12 h-12 sm:w-16 sm:h-16 flex-shrink-0">
                         {activeDay === 'viernes' && <SVGIconSet.SpiritualNeeds />}
                         {activeDay === 'sabado' && <SVGIconSet.Generosity />}
                         {activeDay === 'domingo' && <SVGIconSet.HeavenlyVision />}
                       </div>
                       <div className="ml-3 flex-1 text-left">
                         <h4 className="text-xs font-bold text-stone-800 uppercase">Tema Ilustrado</h4>
-                        <p className="text-[10px] sm:text-[11px] text-stone-500 leading-tight">
+                        <p className="text-[10px] text-stone-500 leading-tight">
                           {activeDay === 'viernes' && 'Enfoque en reconocer nuestras necesidades de guía espiritual.'}
                           {activeDay === 'sabado' && 'Dedicación activa a servir y mostrar amor generoso.'}
                           {activeDay === 'domingo' && 'Visualizar la maravillosa recompensa del Reino de Dios.'}
@@ -616,9 +626,9 @@ export default function App() {
                       </div>
                     </div>
 
-                    <div className="space-y-2 max-h-[260px] sm:max-h-[220px] overflow-y-auto pr-1">
+                    <div className="space-y-2 max-h-[280px] sm:max-h-[240px] overflow-y-auto pr-1">
                       <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block border-b border-stone-200 pb-1">
-                        Discursos del Día (Toca uno para escribir)
+                        Programa de Discursos (Toca uno para escribir)
                       </span>
                       <div className="space-y-1">
                         {PROGRAM_DATA[activeDay].talks.map((talk) => {
@@ -628,7 +638,7 @@ export default function App() {
                             <button
                               key={talk.id}
                               onClick={() => handleTalkSelect(talk)}
-                              className={`w-full text-left p-2 rounded text-xs transition flex items-start gap-2 border ${isSelected ? 'bg-amber-950 text-white border-amber-950 shadow' : 'bg-[#fffdf9] text-stone-700 hover:bg-stone-100 border-stone-200'}`}
+                              className={`w-full text-left p-2 rounded text-xs transition flex items-start gap-2 border ${talk.isSeries ? 'ml-1 border-amber-300' : ''} ${isSelected ? 'bg-amber-950 text-white border-amber-950 shadow' : 'bg-[#fffdf9] text-stone-700 hover:bg-stone-100 border-stone-200'}`}
                             >
                               <div className="mt-0.5 flex-shrink-0">
                                 {hasNotes ? (
@@ -638,6 +648,11 @@ export default function App() {
                                 )}
                               </div>
                               <div className="flex-1 min-w-0">
+                                {talk.isSeries && (
+                                  <span className="text-[9px] uppercase font-extrabold text-amber-600 block leading-none mb-0.5">
+                                    {talk.seriesTitle}
+                                  </span>
+                                )}
                                 <p className="font-bold truncate leading-tight">{talk.title}</p>
                                 <span className="text-[9px] opacity-75">{talk.time} {talk.verse && `• ${talk.verse}`}</span>
                               </div>
@@ -649,7 +664,7 @@ export default function App() {
                   </div>
 
                   <div className="text-center text-[10px] text-stone-400 pt-2 border-t border-stone-200 mt-2">
-                    Toca cualquier discurso para abrir directamente su hoja de notas.
+                    Cada serie de discursos dispone de su propio espacio de apuntes individual.
                   </div>
                 </div>
 
@@ -658,12 +673,17 @@ export default function App() {
                   <div>
                     <div className="flex justify-between items-start mb-2 border-b border-stone-100 pb-2">
                       <div className="flex-1">
+                        {selectedTalk.isSeries && (
+                          <span className="text-[9px] uppercase font-extrabold bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded mr-1">
+                            {selectedTalk.seriesTitle}
+                          </span>
+                        )}
                         <span className="text-[9px] uppercase font-bold text-amber-800">HOJA DE APUNTES</span>
                         <h3 className="font-bold text-stone-900 text-xs sm:text-sm mt-0.5 leading-snug">
                           {selectedTalk.title}
                         </h3>
                         {selectedTalk.verse && (
-                          <span className="text-xs text-indigo-600 font-medium">Lectura: {selectedTalk.verse}</span>
+                          <span className="text-xs text-indigo-600 font-medium block">Lectura: {selectedTalk.verse}</span>
                         )}
                       </div>
                       <span className="text-[11px] text-stone-400 italic">Página {activeDay === 'viernes' ? '2' : activeDay === 'sabado' ? '4' : '6'}</span>
@@ -680,23 +700,75 @@ export default function App() {
                       />
                     </div>
 
-                    <div className="flex flex-wrap justify-between items-center gap-1 mb-2 bg-stone-100 p-1 rounded">
-                      <div className="flex gap-1">
-                        <button onClick={() => injectText('bold')} className="bg-white hover:bg-stone-200 px-2 py-0.5 rounded text-xs font-bold">B</button>
-                        <button onClick={() => injectText('italic')} className="bg-white hover:bg-stone-200 px-2 py-0.5 rounded text-xs italic">I</button>
-                        <button onClick={() => injectText('bullet')} className="bg-white hover:bg-stone-200 px-2 py-0.5 rounded text-xs">• Lista</button>
-                        <button onClick={() => injectText('verse')} className="bg-white hover:bg-stone-200 px-1.5 py-0.5 rounded text-[10px]">[Texto]</button>
-                      </div>
+                    {/* BARRA DE HERRAMIENTAS: FORMATO + FUENTES + TAMAÑO DE LETRA + RESALTADORES */}
+                    <div className="flex flex-col gap-1.5 mb-2 bg-stone-100 p-1.5 rounded border border-stone-200">
+                      
+                      {/* Fila 1: Formato de Texto y Botón AI */}
+                      <div className="flex flex-wrap items-center justify-between gap-1">
+                        <div className="flex items-center gap-1">
+                          <button onClick={() => injectText('bold')} className="bg-white hover:bg-stone-200 px-2 py-0.5 rounded text-xs font-bold border border-stone-300" title="Negrita">B</button>
+                          <button onClick={() => injectText('italic')} className="bg-white hover:bg-stone-200 px-2 py-0.5 rounded text-xs italic border border-stone-300" title="Cursiva">I</button>
+                          <button onClick={() => injectText('bullet')} className="bg-white hover:bg-stone-200 px-2 py-0.5 rounded text-xs border border-stone-300" title="Viñeta">• Lista</button>
+                          <button onClick={() => injectText('verse')} className="bg-white hover:bg-stone-200 px-1.5 py-0.5 rounded text-[10px] border border-stone-300" title="Cita Bíblica">[Texto]</button>
+                        </div>
 
-                      <div className="flex items-center gap-1">
                         <button
                           onClick={() => getAIReflection(selectedTalk.title)}
                           disabled={apiLoading}
-                          className="bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white text-[10px] px-2 py-0.5 rounded font-bold transition flex items-center gap-1"
+                          className="bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white text-[10px] px-2 py-0.5 rounded font-bold transition flex items-center gap-1 shadow-sm"
                         >
                           {apiLoading ? 'Cargando...' : '✨ Apoyo inteligente'}
                         </button>
                       </div>
+
+                      {/* Fila 2: Resaltadores de Colores */}
+                      <div className="flex items-center gap-1 border-t border-stone-200 pt-1">
+                        <span className="text-[10px] font-bold text-stone-600 mr-1">Resaltar:</span>
+                        <button onClick={() => injectText('highlight', 'yellow')} className="w-5 h-5 rounded-full bg-yellow-300 hover:scale-110 transition border border-yellow-500 shadow-sm" title="Resaltar Amarillo"></button>
+                        <button onClick={() => injectText('highlight', 'green')} className="w-5 h-5 rounded-full bg-emerald-300 hover:scale-110 transition border border-emerald-500 shadow-sm" title="Resaltar Verde"></button>
+                        <button onClick={() => injectText('highlight', 'blue')} className="w-5 h-5 rounded-full bg-sky-300 hover:scale-110 transition border border-sky-500 shadow-sm" title="Resaltar Azul"></button>
+                        <button onClick={() => injectText('highlight', 'pink')} className="w-5 h-5 rounded-full bg-pink-300 hover:scale-110 transition border border-pink-500 shadow-sm" title="Resaltar Rosa"></button>
+                        <button onClick={() => injectText('highlight', 'orange')} className="w-5 h-5 rounded-full bg-amber-300 hover:scale-110 transition border border-amber-500 shadow-sm" title="Resaltar Naranja"></button>
+                      </div>
+
+                      {/* Fila 3: Selección de Tipografía y Controles Aumentar/Reducir Tamaño */}
+                      <div className="flex flex-wrap items-center justify-between gap-1 border-t border-stone-200 pt-1">
+                        <div className="flex items-center gap-1">
+                          <span className="text-[10px] font-bold text-stone-600">Fuente:</span>
+                          <select 
+                            value={fontFamily}
+                            onChange={(e) => changeFontFamily(e.target.value)}
+                            className="text-[10px] bg-white border border-stone-300 rounded px-1 py-0.5 font-semibold text-stone-800 focus:outline-none"
+                          >
+                            <option value="roboto">Roboto / Sans</option>
+                            <option value="serif">Serif (Clásica)</option>
+                            <option value="mono">Monospace</option>
+                            <option value="handwriting">Manuscrita</option>
+                          </select>
+                        </div>
+
+                        <div className="flex items-center gap-1">
+                          <span className="text-[10px] font-bold text-stone-600">Tamaño:</span>
+                          <button 
+                            onClick={() => changeFontSize(fontSize === '2xl' ? 'xl' : fontSize === 'xl' ? 'lg' : fontSize === 'lg' ? 'base' : 'sm')}
+                            className="bg-white hover:bg-stone-200 px-1.5 py-0.5 rounded text-[11px] font-bold border border-stone-300"
+                            title="Reducir Letra"
+                          >
+                            A-
+                          </button>
+                          <span className="text-[10px] font-extrabold text-amber-800 uppercase px-1">
+                            {fontSize}
+                          </span>
+                          <button 
+                            onClick={() => changeFontSize(fontSize === 'sm' ? 'base' : fontSize === 'base' ? 'lg' : fontSize === 'lg' ? 'xl' : '2xl')}
+                            className="bg-white hover:bg-stone-200 px-1.5 py-0.5 rounded text-[11px] font-bold border border-stone-300"
+                            title="Aumentar Letra"
+                          >
+                            A+
+                          </button>
+                        </div>
+                      </div>
+
                     </div>
 
                     {apiError && (
@@ -713,8 +785,9 @@ export default function App() {
                         placeholder="Escribe tus notas, apuntes bíblicos o ideas prácticas aquí..."
                         value={notes[selectedTalk.id] || ''}
                         onChange={(e) => handleNoteChange(selectedTalk.id, e.target.value)}
-                        className={`w-full min-h-[350px] sm:min-h-[280px] md:min-h-[230px] max-h-[500px] p-3 focus:outline-none resize-y leading-loose transition-all duration-150
-                          ${fontSize === 'sm' ? 'text-xs' : fontSize === 'base' ? 'text-sm' : fontSize === 'lg' ? 'text-base' : 'text-lg'}
+                        className={`w-full min-h-[320px] sm:min-h-[260px] md:min-h-[220px] max-h-[500px] p-3 focus:outline-none resize-y leading-loose transition-all duration-150
+                          ${fontFamilyClasses[fontFamily] || fontFamilyClasses.roboto}
+                          ${fontSize === 'sm' ? 'text-xs' : fontSize === 'base' ? 'text-sm' : fontSize === 'lg' ? 'text-base' : fontSize === 'xl' ? 'text-lg' : 'text-xl'}
                           ${paperStyle === 'ruled' ? 'bg-[#fcfbf7] bg-[linear-gradient(#e5e7eb_1px,_transparent_1px)] bg-[size:100%_2rem] pl-8 sm:pl-10' : paperStyle === 'grid' ? 'bg-[#fcfbf7] bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),_linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] bg-[size:1.5rem_1.5rem] pl-4' : 'bg-[#fffdfa] pl-4'}`}
                       />
                     </div>
@@ -728,12 +801,7 @@ export default function App() {
                       <button onClick={() => setPaperStyle('blank')} className={`underline ${paperStyle === 'blank' && 'font-bold text-amber-800'}`}>Blanco</button>
                     </div>
 
-                    <div className="flex gap-2">
-                      <span>Letra:</span>
-                      <button onClick={() => setFontSize('sm')} className={`${fontSize === 'sm' && 'font-bold text-amber-800'}`}>P</button>
-                      <button onClick={() => setFontSize('base')} className={`${fontSize === 'base' && 'font-bold text-amber-800'}`}>N</button>
-                      <button onClick={() => setFontSize('lg')} className={`${fontSize === 'lg' && 'font-bold text-amber-800'}`}>G</button>
-                    </div>
+                    <span className="text-[10px] text-stone-400">Guarda automático</span>
                   </div>
 
                 </div>
@@ -742,7 +810,7 @@ export default function App() {
             </div>
 
             <div className="mt-4 text-center text-xs text-slate-300 flex flex-wrap justify-center items-center gap-4 bg-slate-950 px-4 py-2 rounded-full border border-slate-800 shadow-lg">
-              <span>📝 Apuntes completados: <strong>{getProgressCount()}</strong> discursos</span>
+              <span>📝 Apuntes completados: <strong>{getProgressCount()}</strong> secciones</span>
               <span>•</span>
               <span>💾 Se guarda automáticamente al escribir</span>
               <span>•</span>
@@ -800,16 +868,23 @@ export default function App() {
                     return (
                       <div key={talk.id} className="pl-4 border-l-4 border-amber-600 py-1">
                         <div className="flex justify-between items-start gap-4">
-                          <h3 className="font-bold text-slate-800 text-sm">{talk.title} {talk.verse && <span className="text-indigo-600 font-semibold">({talk.verse})</span>}</h3>
+                          <div>
+                            {talk.isSeries && (
+                              <span className="text-[10px] font-bold text-amber-800 uppercase block">
+                                {talk.seriesTitle}
+                              </span>
+                            )}
+                            <h3 className="font-bold text-slate-800 text-sm">{talk.title} {talk.verse && <span className="text-indigo-600 font-semibold">({talk.verse})</span>}</h3>
+                          </div>
                           {speakerName && (
                             <span className="text-xs font-semibold bg-stone-200 text-stone-800 px-2 py-0.5 rounded">
                               Discursante: {speakerName}
                             </span>
                           )}
                         </div>
-                        <p className="text-stone-700 text-xs sm:text-sm mt-2 whitespace-pre-line leading-relaxed">
-                          {noteText}
-                        </p>
+                        <div className="mt-2">
+                          <RenderFormattedNotes text={noteText} />
+                        </div>
                       </div>
                     );
                   })}
@@ -834,7 +909,6 @@ export default function App() {
       </div>
 
       {/* --- MODELO DE IMPRESIÓN EXCLUSIVO PARA GENERACIÓN DEL PDF --- */}
-      {/* Se ha posicionado a un costado absoluto de forma que el renderizador de html2pdf trabaje perfectamente en el DOM */}
       <div style={{ position: 'absolute', left: '-9999px', top: '0px', width: '794px', height: 'auto', overflow: 'visible', zIndex: -1000, background: 'white' }}>
         <div ref={printAreaRef} className="w-[794px] bg-white p-8 text-slate-900 space-y-6 font-sans">
           
@@ -864,22 +938,17 @@ export default function App() {
               <p className="text-lg text-slate-800 font-serif font-extrabold tracking-wider border-b border-dashed border-slate-400 w-64 h-8 mx-auto"></p>
             </div>
             
-            {/* Page break marker for html2pdf */}
             <div className="html2pdf__page-break"></div>
           </div>
 
           {/* Páginas interiores del PDF */}
           {Object.keys(PROGRAM_DATA).map((dayKey) => {
             const day = PROGRAM_DATA[dayKey];
-            
-            // Si el modo de exportación es 'notes-only' y el día no tiene notas escritas, omitir
             const hasNotes = day.talks.some(talk => notes[talk.id] && notes[talk.id].trim().length > 0);
             if (exportMode === 'notes-only' && !hasNotes) return null;
 
             return (
               <div key={dayKey} className="space-y-8 py-4">
-                
-                {/* Cabecera del Día */}
                 <div className="border-b-4 border-amber-800 pb-3 flex justify-between items-end">
                   <div>
                     <span className="text-xs uppercase tracking-wider text-amber-800 font-black">{day.dayName.toUpperCase()}</span>
@@ -889,19 +958,22 @@ export default function App() {
                   <div className="text-right text-xs text-slate-400 italic">Asamblea Regional 2026</div>
                 </div>
 
-                {/* Discursos del día en PDF */}
                 <div className="space-y-6">
                   {day.talks.map((talk) => {
                     const noteText = notes[talk.id];
                     const speakerName = speakers[talk.id];
                     
-                    // Si el modo es 'notes-only' y no tiene notas, omitir
                     if (exportMode === 'notes-only' && (!noteText || noteText.trim().length === 0)) return null;
 
                     return (
                       <div key={talk.id} className="p-4 bg-slate-50/50 rounded border border-slate-200 space-y-2 break-inside-avoid">
                         <div className="flex justify-between items-start gap-4 border-b border-slate-200 pb-1.5">
                           <div>
+                            {talk.isSeries && (
+                              <span className="text-[10px] font-bold text-amber-800 uppercase block">
+                                {talk.seriesTitle}
+                              </span>
+                            )}
                             <h3 className="font-serif font-bold text-sm text-slate-900">{talk.title}</h3>
                             <span className="text-[10px] text-indigo-600 font-bold tracking-wide">
                               {talk.time} {talk.verse && `• ${talk.verse}`}
@@ -914,7 +986,6 @@ export default function App() {
                           )}
                         </div>
                         
-                        {/* Render notes preserving formatting o con renglones de cuaderno vacíos si el modo es 'all' */}
                         <RenderFormattedNotes text={noteText} isPdf={true} />
                       </div>
                     );
@@ -929,7 +1000,7 @@ export default function App() {
         </div>
       </div>
 
-      {/* --- CENTRO DE DESCARGAS Y EXPORTACIÓN --- */}
+      {/* MODAL DE DESCARGAS */}
       {showPdfGuide && (
         <div className="fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 z-50 print:hidden">
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
@@ -950,8 +1021,6 @@ export default function App() {
             </div>
 
             <div className="space-y-4 my-4">
-              
-              {/* CONFIGURACIÓN DE MODO EXPORTAR */}
               <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
                 <span className="font-bold text-slate-700 block mb-2">📋 Configuración para el archivo PDF:</span>
                 <div className="space-y-2">
@@ -966,7 +1035,7 @@ export default function App() {
                     />
                     <div>
                       <strong className="text-slate-800">Cuaderno Completo (Recomendado)</strong>
-                      <p className="text-[10px] text-slate-500">Exporta los 3 días completos. Los discursos vacíos incluirán renglones para escribir a mano.</p>
+                      <p className="text-[10px] text-slate-500">Exporta los 3 días completos con renglones en los discursos vacíos.</p>
                     </div>
                   </label>
                   <label className="flex items-start gap-2.5 cursor-pointer">
@@ -980,13 +1049,12 @@ export default function App() {
                     />
                     <div>
                       <strong className="text-slate-800">Solo mis apuntes escritos</strong>
-                      <p className="text-[10px] text-slate-500">Exporta únicamente los temas donde hayas redactado contenido.</p>
+                      <p className="text-[10px] text-slate-500">Exporta únicamente las partes donde hayas escrito notas.</p>
                     </div>
                   </label>
                 </div>
               </div>
 
-              {/* Opción 1: Descargar archivo PDF directo */}
               <div className="p-3 border rounded-xl bg-indigo-50 border-indigo-200 hover:bg-indigo-100/50 transition flex items-start gap-3">
                 <div className="text-3xl mt-0.5">📂</div>
                 <div className="flex-1">
@@ -995,7 +1063,7 @@ export default function App() {
                     <span className="bg-emerald-500 text-white text-[9px] px-1.5 py-0.5 rounded-full font-bold font-sans">NUEVO</span>
                   </h4>
                   <p className="text-[11px] text-indigo-800 leading-tight mt-0.5">
-                    Nuestra tecnología convierte directamente tus notas a un archivo PDF diseñado profesionalmente y lo descarga al instante sin depender de la ventana de impresión.
+                    Convierte directamente tus notas a un archivo PDF diseñado profesionalmente.
                   </p>
                   <button
                     onClick={downloadDirectPDF}
@@ -1007,13 +1075,12 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Opción 2: Descargar archivo TXT inmediato */}
               <div className="p-3 border rounded-xl bg-emerald-50 border-emerald-200 hover:bg-emerald-100/50 transition flex items-start gap-3">
                 <div className="text-3xl mt-0.5">📄</div>
                 <div className="flex-1">
                   <h4 className="font-bold text-emerald-950 text-xs sm:text-sm">Descargar como Bloc de Notas (.txt)</h4>
                   <p className="text-[11px] text-emerald-800 leading-tight mt-0.5">
-                    Descarga rápida e inmediata en un formato de texto compatible con cualquier teléfono celular, tablet o computadora.
+                    Descarga rápida en un formato de texto simple compatible con cualquier dispositivo.
                   </p>
                   <button
                     onClick={downloadAsTxt}
@@ -1024,13 +1091,12 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Opción 3: Copia de Seguridad */}
               <div className="p-3 border rounded-xl bg-amber-50 border-amber-200 hover:bg-amber-100/50 transition flex items-start gap-3">
                 <div className="text-3xl mt-0.5">💾</div>
                 <div className="flex-1">
                   <h4 className="font-bold text-amber-950 text-xs sm:text-sm">Respaldar / Restaurar datos</h4>
                   <p className="text-[11px] text-amber-800 leading-tight mt-0.5">
-                    Exporta un archivo JSON de respaldo para poder cargar tus notas en otros navegadores o teléfonos.
+                    Exporta un archivo JSON de respaldo para poder cargar tus notas en otros teléfonos.
                   </p>
                   <div className="flex gap-2 mt-2">
                     <button
@@ -1066,7 +1132,7 @@ export default function App() {
         </div>
       )}
 
-      {/* --- CONFIRMACIÓN DE REINICIO --- */}
+      {/* CONFIRMACIÓN DE REINICIO */}
       {showResetConfirm && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50 print:hidden">
           <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-red-100">
@@ -1076,7 +1142,7 @@ export default function App() {
               </div>
               <h3 className="font-bold text-slate-900 text-base">¿Borrar todos tus apuntes?</h3>
               <p className="text-xs text-slate-500">
-                Esta acción borrará permanentemente todos los apuntes de los 3 días de asamblea guardados en tu navegador. Esta acción no se puede deshacer.
+                Esta acción borrará permanentemente todos los apuntes de los 3 días guardados en tu navegador.
               </p>
             </div>
 
