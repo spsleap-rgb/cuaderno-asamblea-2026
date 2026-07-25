@@ -61,7 +61,7 @@ const PROGRAM_DATA = {
       { id: 's9', time: '12:10 PM', title: 'Cántico 51 e intermedio' },
       { id: 's10', time: '1:35 PM', title: 'Video musical y cántico 125' },
       
-      // Serie de Discursos 2 - Sábado Tarde (Las Bienaventuranzas / Felices...)
+      // Serie de Discursos 2 - Sábado Tarde (Las Bienaventuranzas)
       { id: 's11_1', time: '1:50 PM', title: 'Serie: Felices... los que reconocen sus necesidades espirituales', verse: 'Mateo 5:3', isSeries: true, seriesTitle: 'Serie de discursos: Felices...' },
       { id: 's11_2', time: '2:00 PM', title: 'Serie: Felices... los que se lamentan', verse: 'Mateo 5:4', isSeries: true, seriesTitle: 'Serie de discursos: Felices...' },
       { id: 's11_3', time: '2:10 PM', title: 'Serie: Felices... los que son apacibles', verse: 'Mateo 5:5', isSeries: true, seriesTitle: 'Serie de discursos: Felices...' },
@@ -112,6 +112,56 @@ const PROGRAM_DATA = {
   }
 };
 
+const SVGIconSet = {
+  CoverArt: () => (
+    <div className="w-full h-80 bg-gradient-to-br from-amber-800 via-amber-900 to-slate-950 p-6 flex flex-col justify-between text-white relative overflow-hidden shadow-inner">
+      <div className="absolute -right-12 -bottom-12 w-56 h-56 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute -left-12 -top-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      
+      <div className="flex justify-between items-start z-10">
+        <span className="bg-amber-400/20 border border-amber-300/30 text-amber-200 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">
+          Asamblea Regional 2026
+        </span>
+        <div className="bg-[#4a6b82] text-white p-1.5 rounded font-serif font-extrabold text-[11px] leading-tight text-center shadow-md">
+          JW<br/>.ORG
+        </div>
+      </div>
+
+      <div className="z-10 my-4 space-y-2">
+        <span className="text-amber-400 text-xs font-semibold uppercase tracking-widest block">Cuaderno de Apuntes</span>
+        <h2 className="text-3xl sm:text-4xl font-serif font-black tracking-tight text-amber-100 drop-shadow-md leading-none">
+          “Felices<br/>para siempre”
+        </h2>
+        <p className="text-xs text-amber-200/80 font-medium pt-1">
+          Guía interactiva para discursos y meditación personal
+        </p>
+      </div>
+
+      <div className="z-10 text-[10px] text-amber-300/80 italic border-t border-amber-500/30 pt-2 flex justify-between items-center">
+        <span>Mateo 5:3 • Hechos 20:35 • Mateo 13:16</span>
+        <span className="font-bold font-sans bg-amber-500/30 px-2 py-0.5 rounded text-amber-200">2026</span>
+      </div>
+    </div>
+  ),
+  SpiritualNeeds: () => (
+    <svg viewBox="0 0 100 100" className="w-full h-full text-emerald-600 fill-current">
+      <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" strokeWidth="5" opacity="0.2"/>
+      <path d="M50 18 C38 32 28 48 28 62 A22 22 0 0 0 72 62 C72 48 62 32 50 18 Z" fill="currentColor"/>
+    </svg>
+  ),
+  Generosity: () => (
+    <svg viewBox="0 0 100 100" className="w-full h-full text-amber-600 fill-current">
+      <path d="M50 18 L61 38 L84 42 L67 58 L71 81 L50 70 L29 81 L33 58 L16 42 L39 38 Z" fill="currentColor"/>
+    </svg>
+  ),
+  HeavenlyVision: () => (
+    <svg viewBox="0 0 100 100" className="w-full h-full text-sky-600 fill-current">
+      <path d="M50 18 A32 32 0 0 1 82 50 A32 32 0 0 1 50 82 A32 32 0 0 1 18 50 A32 32 0 0 1 50 18 Z" fill="none" stroke="currentColor" strokeWidth="7"/>
+      <circle cx="50" cy="50" r="16" fill="currentColor"/>
+    </svg>
+  )
+};
+
 const RenderFormattedNotes = ({ text, isPdf = false }) => {
   if (!text || text.trim() === '') {
     if (isPdf) {
@@ -135,7 +185,6 @@ const RenderFormattedNotes = ({ text, isPdf = false }) => {
           cleanLine = line.replace(/^[•-]\s*/, '');
         }
         
-        // Split by highlights ==color:text== or **bold** or [verses]
         const parts = cleanLine.split(/(==(?:yellow|green|blue|pink|orange):.*?==|\*\*.*?\*\*|\[.*?\])/g);
         const renderedParts = parts.map((part, pIdx) => {
           if (part.startsWith('==') && part.endsWith('==')) {
@@ -187,15 +236,12 @@ export default function App() {
   const [fontFamily, setFontFamily] = useState('roboto'); // 'roboto', 'sans', 'serif', 'mono', 'handwriting'
   const [toastMessage, setToastMessage] = useState('');
   
-  // Estado para alternar páginas en pantallas móviles pequeñas (Android/iPhone)
   const [mobilePage, setMobilePage] = useState('editor'); // 'program' o 'editor'
   
-  // PDF Export settings
   const [exportMode, setExportMode] = useState('all');
   const [apiLoading, setApiLoading] = useState(false);
   const [apiError, setApiError] = useState(null);
   
-  // Custom Modals states
   const [showPdfGuide, setShowPdfGuide] = useState(false);
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [pdfGenerating, setPdfGenerating] = useState(false);
@@ -224,7 +270,7 @@ export default function App() {
       script.src = "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
       script.async = true;
       script.onload = () => setPdfLibReady(true);
-      script.onerror = () => console.error("No se pudo cargar la librería para descargar PDFs.");
+      script.onerror = () => console.error("No se pudo cargar html2pdf.");
       document.body.appendChild(script);
     } else {
       setPdfLibReady(true);
@@ -271,13 +317,13 @@ export default function App() {
 
   const downloadDirectPDF = () => {
     if (!window.html2pdf) {
-      showToast("Error: El motor de PDF aún se está cargando. Reintente en un segundo.");
+      showToast("Cargando motor de PDF, intenta en un momento...");
       return;
     }
 
     setPdfGenerating(true);
     setShowPdfGuide(false);
-    showToast("Generando tu archivo PDF...");
+    showToast("Generando archivo PDF...");
 
     const element = printAreaRef.current;
     
@@ -299,10 +345,10 @@ export default function App() {
     window.html2pdf().from(element).set(opt).save()
       .then(() => {
         setPdfGenerating(false);
-        showToast("¡PDF Descargado con éxito!");
+        showToast("¡PDF descargado con éxito!");
       })
       .catch((err) => {
-        console.error("Error generating PDF:", err);
+        console.error("Error al generar el PDF:", err);
         setPdfGenerating(false);
         showToast("Error al compilar el PDF.");
       });
@@ -427,7 +473,7 @@ export default function App() {
         })
       });
 
-      if (!response.ok) throw new Error('Error al conectar con la guía espiritual.');
+      if (!response.ok) throw new Error('Error de conexión.');
       const result = await response.json();
       const reflection = result.candidates?.[0]?.content?.parts?.[0]?.text || "Reflexión no disponible.";
 
@@ -435,14 +481,14 @@ export default function App() {
       const appendStr = currentText ? "\n\n💡 [Idea de Meditación]:\n" : "💡 [Idea de Meditación]:\n";
       handleNoteChange(selectedTalk.id, currentText + appendStr + reflection.trim());
     } catch (err) {
-      setApiError("No se pudo conectar con el sistema de reflexión. Reintente.");
+      setApiError("No se pudo conectar para obtener la meditación. Intenta de nuevo.");
     } finally {
       setApiLoading(false);
     }
   };
 
   const getProgressCount = () => {
-    return Object.values(notes).filter(n => n.trim().length > 0).length;
+    return Object.values(notes).filter(n => n && n.trim().length > 0).length;
   };
 
   const confirmReset = () => {
@@ -454,13 +500,12 @@ export default function App() {
     showToast('¡Se han borrado todos tus apuntes!');
   };
 
-  // Class dictionary for dynamic font families
   const fontFamilyClasses = {
-    roboto: 'font-sans [font-family:Roboto,sans-serif]',
+    roboto: 'font-sans',
     sans: 'font-sans',
     serif: 'font-serif',
     mono: 'font-mono',
-    handwriting: '[font-family:cursive]'
+    handwriting: 'font-serif italic'
   };
 
   return (
@@ -469,7 +514,7 @@ export default function App() {
       {/* TEXTURA DE FONDO */}
       <div className="absolute inset-0 bg-[radial-gradient(#1e293b_1.5px,transparent_1.5px)] [background-size:24px_24px] opacity-25 pointer-events-none"></div>
 
-      {/* HEADER DE LA APLICACIÓN */}
+      {/* HEADER */}
       <header className="bg-slate-950 text-white p-3 px-4 shadow-md flex justify-between items-center z-10 print:hidden">
         <div className="flex items-center gap-3 cursor-pointer" onClick={() => setCurrentPage('cover')}>
           <div className="bg-[#4a6b82] text-white p-1 rounded font-serif font-extrabold text-[10px] leading-tight text-center">
@@ -488,14 +533,13 @@ export default function App() {
                 onClick={() => setCurrentPage('summary')}
                 className={`px-3 py-1.5 rounded text-xs font-semibold flex items-center gap-1 transition ${currentPage === 'summary' ? 'bg-amber-600 text-slate-950' : 'bg-slate-800 hover:bg-slate-700 text-slate-200'}`}
               >
-                📖 Ver Libro Completo
+                📖 Ver Libro
               </button>
               <button 
                 onClick={() => setShowPdfGuide(true)}
                 className="bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded text-xs font-bold flex items-center gap-1.5 transition shadow-lg"
-                title="Centro de descargas e impresión"
               >
-                📥 Descargar PDF / TXT
+                📥 Descargar PDF
               </button>
             </>
           )}
@@ -510,15 +554,15 @@ export default function App() {
         </div>
       </header>
 
-      {/* CONTENEDOR CENTRAL */}
+      {/* CONTENIDO PRINCIPAL */}
       <div className="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8 flex items-center justify-center z-10">
         
-        {/* VISTA 1: PORTADA */}
+        {/* VISTA PORTADA */}
         {currentPage === 'cover' && (
           <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border-4 border-slate-950 overflow-hidden transform hover:scale-[1.01] transition-transform duration-300 print:hidden">
             <div className="relative">
               <SVGIconSet.CoverArt />
-              <div className="absolute bottom-10 left-0 right-0 flex justify-center">
+              <div className="p-6 bg-slate-900 text-center flex flex-col items-center">
                 <button
                   onClick={() => setCurrentPage('notebook')}
                   className="bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 font-bold px-8 py-3 rounded-full shadow-lg border-2 border-slate-950 hover:brightness-110 active:scale-95 transition flex items-center gap-2 text-sm uppercase tracking-wider"
@@ -530,11 +574,11 @@ export default function App() {
           </div>
         )}
 
-        {/* VISTA 2: CUADERNO INTERACTIVO ABIERTO */}
+        {/* VISTA CUADERNO INTERACTIVO */}
         {currentPage === 'notebook' && (
           <div className="w-full flex flex-col items-center">
             
-            {/* PESTAÑAS CARPETA */}
+            {/* PESTAÑAS */}
             <div className="flex justify-between items-end w-full max-w-5xl px-2 sm:px-4 print:hidden">
               <div className="flex gap-1 overflow-x-auto pb-1 max-w-full">
                 <button
@@ -565,10 +609,10 @@ export default function App() {
               </button>
             </div>
 
-            {/* REALISTIC BINDER CONTAINER */}
+            {/* BINDER REALISTA */}
             <div className="w-full max-w-5xl bg-[#4b3525] p-2 sm:p-4 md:p-5 rounded-2xl shadow-2xl border-2 sm:border-4 border-amber-950 relative">
               
-              {/* SELECTOR MÓVIL DE HOJAS */}
+              {/* SELECTOR MÓVIL */}
               <div className="md:hidden flex bg-amber-950/60 p-1 rounded-lg mb-2 gap-1 border border-amber-800/50">
                 <button
                   onClick={() => setMobilePage('program')}
@@ -584,16 +628,9 @@ export default function App() {
                 </button>
               </div>
 
-              <div className="absolute top-0 bottom-0 left-1/2 w-4 bg-gradient-to-r from-stone-900/40 via-stone-950/20 to-stone-900/40 transform -translate-x-1/2 z-20 pointer-events-none hidden md:block"></div>
-
               <div className="grid md:grid-cols-2 bg-[#fdfaf2] rounded-lg shadow-inner relative overflow-hidden min-h-[500px] md:min-h-[580px] gap-px border border-stone-400">
-                <div className="hidden md:flex flex-col justify-around absolute top-6 bottom-6 left-1/2 transform -translate-x-1/2 w-8 z-30 pointer-events-none">
-                  {[...Array(9)].map((_, i) => (
-                    <div key={i} className="h-6 w-9 rounded-full border-2 border-stone-400 bg-gradient-to-r from-stone-200 via-stone-400 to-stone-300 shadow-md"></div>
-                  ))}
-                </div>
 
-                {/* --- PÁGINA IZQUIERDA: PROGRAMA --- */}
+                {/* IZQUIERDA: PROGRAMA */}
                 <div className={`${mobilePage === 'program' ? 'block' : 'hidden'} md:block p-3 sm:p-5 border-r border-stone-300 bg-[#faf6ee] flex flex-col justify-between`}>
                   <div>
                     <div className="flex items-center justify-between mb-3">
@@ -628,7 +665,7 @@ export default function App() {
 
                     <div className="space-y-2 max-h-[280px] sm:max-h-[240px] overflow-y-auto pr-1">
                       <span className="text-[10px] font-bold text-stone-400 uppercase tracking-wider block border-b border-stone-200 pb-1">
-                        Programa de Discursos (Toca uno para escribir)
+                        Programa de Discursos
                       </span>
                       <div className="space-y-1">
                         {PROGRAM_DATA[activeDay].talks.map((talk) => {
@@ -664,11 +701,11 @@ export default function App() {
                   </div>
 
                   <div className="text-center text-[10px] text-stone-400 pt-2 border-t border-stone-200 mt-2">
-                    Cada serie de discursos dispone de su propio espacio de apuntes individual.
+                    Toca un discurso para redactar tus notas.
                   </div>
                 </div>
 
-                {/* --- PÁGINA DERECHA: APUNTES --- */}
+                {/* DERECHA: APUNTES */}
                 <div className={`${mobilePage === 'editor' ? 'block' : 'hidden'} md:block p-3 sm:p-5 bg-white flex flex-col justify-between`}>
                   <div>
                     <div className="flex justify-between items-start mb-2 border-b border-stone-100 pb-2">
@@ -700,45 +737,43 @@ export default function App() {
                       />
                     </div>
 
-                    {/* BARRA DE HERRAMIENTAS: FORMATO + FUENTES + TAMAÑO DE LETRA + RESALTADORES */}
+                    {/* BARRA HERRAMIENTAS */}
                     <div className="flex flex-col gap-1.5 mb-2 bg-stone-100 p-1.5 rounded border border-stone-200">
-                      
-                      {/* Fila 1: Formato de Texto y Botón AI */}
                       <div className="flex flex-wrap items-center justify-between gap-1">
                         <div className="flex items-center gap-1">
-                          <button onClick={() => injectText('bold')} className="bg-white hover:bg-stone-200 px-2 py-0.5 rounded text-xs font-bold border border-stone-300" title="Negrita">B</button>
-                          <button onClick={() => injectText('italic')} className="bg-white hover:bg-stone-200 px-2 py-0.5 rounded text-xs italic border border-stone-300" title="Cursiva">I</button>
-                          <button onClick={() => injectText('bullet')} className="bg-white hover:bg-stone-200 px-2 py-0.5 rounded text-xs border border-stone-300" title="Viñeta">• Lista</button>
-                          <button onClick={() => injectText('verse')} className="bg-white hover:bg-stone-200 px-1.5 py-0.5 rounded text-[10px] border border-stone-300" title="Cita Bíblica">[Texto]</button>
+                          <button onClick={() => injectText('bold')} className="bg-white hover:bg-stone-200 px-2 py-0.5 rounded text-xs font-bold border border-stone-300">B</button>
+                          <button onClick={() => injectText('italic')} className="bg-white hover:bg-stone-200 px-2 py-0.5 rounded text-xs italic border border-stone-300">I</button>
+                          <button onClick={() => injectText('bullet')} className="bg-white hover:bg-stone-200 px-2 py-0.5 rounded text-xs border border-stone-300">• Lista</button>
+                          <button onClick={() => injectText('verse')} className="bg-white hover:bg-stone-200 px-1.5 py-0.5 rounded text-[10px] border border-stone-300">[Texto]</button>
                         </div>
 
                         <button
                           onClick={() => getAIReflection(selectedTalk.title)}
                           disabled={apiLoading}
-                          className="bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white text-[10px] px-2 py-0.5 rounded font-bold transition flex items-center gap-1 shadow-sm"
+                          className="bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-300 text-white text-[10px] px-2 py-0.5 rounded font-bold transition shadow-sm"
                         >
                           {apiLoading ? 'Cargando...' : '✨ Apoyo inteligente'}
                         </button>
                       </div>
 
-                      {/* Fila 2: Resaltadores de Colores */}
+                      {/* RESALTADORES */}
                       <div className="flex items-center gap-1 border-t border-stone-200 pt-1">
                         <span className="text-[10px] font-bold text-stone-600 mr-1">Resaltar:</span>
-                        <button onClick={() => injectText('highlight', 'yellow')} className="w-5 h-5 rounded-full bg-yellow-300 hover:scale-110 transition border border-yellow-500 shadow-sm" title="Resaltar Amarillo"></button>
-                        <button onClick={() => injectText('highlight', 'green')} className="w-5 h-5 rounded-full bg-emerald-300 hover:scale-110 transition border border-emerald-500 shadow-sm" title="Resaltar Verde"></button>
-                        <button onClick={() => injectText('highlight', 'blue')} className="w-5 h-5 rounded-full bg-sky-300 hover:scale-110 transition border border-sky-500 shadow-sm" title="Resaltar Azul"></button>
-                        <button onClick={() => injectText('highlight', 'pink')} className="w-5 h-5 rounded-full bg-pink-300 hover:scale-110 transition border border-pink-500 shadow-sm" title="Resaltar Rosa"></button>
-                        <button onClick={() => injectText('highlight', 'orange')} className="w-5 h-5 rounded-full bg-amber-300 hover:scale-110 transition border border-amber-500 shadow-sm" title="Resaltar Naranja"></button>
+                        <button onClick={() => injectText('highlight', 'yellow')} className="w-5 h-5 rounded-full bg-yellow-300 hover:scale-110 transition border border-yellow-500 shadow-sm" title="Amarillo"></button>
+                        <button onClick={() => injectText('highlight', 'green')} className="w-5 h-5 rounded-full bg-emerald-300 hover:scale-110 transition border border-emerald-500 shadow-sm" title="Verde"></button>
+                        <button onClick={() => injectText('highlight', 'blue')} className="w-5 h-5 rounded-full bg-sky-300 hover:scale-110 transition border border-sky-500 shadow-sm" title="Azul"></button>
+                        <button onClick={() => injectText('highlight', 'pink')} className="w-5 h-5 rounded-full bg-pink-300 hover:scale-110 transition border border-pink-500 shadow-sm" title="Rosa"></button>
+                        <button onClick={() => injectText('highlight', 'orange')} className="w-5 h-5 rounded-full bg-amber-300 hover:scale-110 transition border border-amber-500 shadow-sm" title="Naranja"></button>
                       </div>
 
-                      {/* Fila 3: Selección de Tipografía y Controles Aumentar/Reducir Tamaño */}
+                      {/* FUENTES Y TAMAÑO */}
                       <div className="flex flex-wrap items-center justify-between gap-1 border-t border-stone-200 pt-1">
                         <div className="flex items-center gap-1">
                           <span className="text-[10px] font-bold text-stone-600">Fuente:</span>
                           <select 
                             value={fontFamily}
                             onChange={(e) => changeFontFamily(e.target.value)}
-                            className="text-[10px] bg-white border border-stone-300 rounded px-1 py-0.5 font-semibold text-stone-800 focus:outline-none"
+                            className="text-[10px] bg-white border border-stone-300 rounded px-1 py-0.5 font-semibold text-stone-800"
                           >
                             <option value="roboto">Roboto / Sans</option>
                             <option value="serif">Serif (Clásica)</option>
@@ -752,7 +787,6 @@ export default function App() {
                           <button 
                             onClick={() => changeFontSize(fontSize === '2xl' ? 'xl' : fontSize === 'xl' ? 'lg' : fontSize === 'lg' ? 'base' : 'sm')}
                             className="bg-white hover:bg-stone-200 px-1.5 py-0.5 rounded text-[11px] font-bold border border-stone-300"
-                            title="Reducir Letra"
                           >
                             A-
                           </button>
@@ -762,7 +796,6 @@ export default function App() {
                           <button 
                             onClick={() => changeFontSize(fontSize === 'sm' ? 'base' : fontSize === 'base' ? 'lg' : fontSize === 'lg' ? 'xl' : '2xl')}
                             className="bg-white hover:bg-stone-200 px-1.5 py-0.5 rounded text-[11px] font-bold border border-stone-300"
-                            title="Aumentar Letra"
                           >
                             A+
                           </button>
@@ -801,7 +834,7 @@ export default function App() {
                       <button onClick={() => setPaperStyle('blank')} className={`underline ${paperStyle === 'blank' && 'font-bold text-amber-800'}`}>Blanco</button>
                     </div>
 
-                    <span className="text-[10px] text-stone-400">Guarda automático</span>
+                    <span className="text-[10px] text-stone-400">Guardado local activo</span>
                   </div>
 
                 </div>
@@ -810,22 +843,20 @@ export default function App() {
             </div>
 
             <div className="mt-4 text-center text-xs text-slate-300 flex flex-wrap justify-center items-center gap-4 bg-slate-950 px-4 py-2 rounded-full border border-slate-800 shadow-lg">
-              <span>📝 Apuntes completados: <strong>{getProgressCount()}</strong> secciones</span>
-              <span>•</span>
-              <span>💾 Se guarda automáticamente al escribir</span>
+              <span>📝 Apuntes guardados: <strong>{getProgressCount()}</strong> partes</span>
               <span>•</span>
               <button 
                 onClick={() => setShowResetConfirm(true)}
                 className="text-red-400 hover:text-red-300 font-bold underline cursor-pointer"
               >
-                Limpiar todo
+                Limpiar datos
               </button>
             </div>
 
           </div>
         )}
 
-        {/* VISTA 3: VISTA COMPLETA DEL LIBRO (PANTALLA) */}
+        {/* VISTA RESUMEN COMPLETO */}
         {currentPage === 'summary' && (
           <div className="w-full max-w-4xl bg-white p-6 sm:p-10 rounded-xl shadow-2xl border border-stone-300">
             <div className="border-b-4 border-slate-900 pb-4 mb-6 flex justify-between items-end">
@@ -840,9 +871,9 @@ export default function App() {
                 </div>
                 <button 
                   onClick={() => setShowPdfGuide(true)}
-                  className="bg-[#1e293b] hover:bg-slate-800 text-white px-3 py-1.5 rounded text-xs font-bold transition flex items-center gap-1 shadow print:hidden"
+                  className="bg-[#1e293b] hover:bg-slate-800 text-white px-3 py-1.5 rounded text-xs font-bold transition flex items-center gap-1 shadow"
                 >
-                  📥 Descargar PDF Directo
+                  📥 Descargar PDF
                 </button>
               </div>
             </div>
@@ -878,7 +909,7 @@ export default function App() {
                           </div>
                           {speakerName && (
                             <span className="text-xs font-semibold bg-stone-200 text-stone-800 px-2 py-0.5 rounded">
-                              Discursante: {speakerName}
+                              Orador: {speakerName}
                             </span>
                           )}
                         </div>
@@ -891,28 +922,14 @@ export default function App() {
                 </div>
               );
             })}
-
-            {Object.keys(notes).filter(n => n.trim().length > 0).length === 0 && (
-              <div className="text-center py-16 text-stone-500">
-                <p className="text-sm">No has completado ningún apunte aún. Regresa al cuaderno interactivo para comenzar a redactar.</p>
-                <button
-                  onClick={() => setCurrentPage('notebook')}
-                  className="mt-4 bg-amber-500 hover:bg-amber-600 text-slate-950 px-5 py-2 rounded-lg text-xs font-bold transition"
-                >
-                  Ir al Cuaderno
-                </button>
-              </div>
-            )}
           </div>
         )}
 
       </div>
 
-      {/* --- MODELO DE IMPRESIÓN EXCLUSIVO PARA GENERACIÓN DEL PDF --- */}
+      {/* ÁREA OCULTA PARA PDF */}
       <div style={{ position: 'absolute', left: '-9999px', top: '0px', width: '794px', height: 'auto', overflow: 'visible', zIndex: -1000, background: 'white' }}>
         <div ref={printAreaRef} className="w-[794px] bg-white p-8 text-slate-900 space-y-6 font-sans">
-          
-          {/* Portada en PDF */}
           <div className="h-[1050px] flex flex-col justify-between items-center border-4 border-amber-800 p-12 text-center rounded-lg relative bg-slate-50">
             <div className="text-center space-y-4 pt-16">
               <div className="bg-[#4a6b82] text-white p-3 rounded font-serif font-extrabold text-2xl leading-tight text-center w-24 mx-auto shadow-md">
@@ -922,85 +939,12 @@ export default function App() {
               <h1 className="text-6xl font-serif font-black text-slate-900 leading-none">“Felices<br/>para siempre”</h1>
               <p className="text-slate-500 text-lg italic mt-4">Cuaderno de Apuntes Personal de la Asamblea 2026</p>
             </div>
-
-            <div className="w-48 h-48 my-8 text-amber-700 opacity-90">
-              <svg viewBox="0 0 120 120" className="w-full h-full">
-                <path d="M 60 20 Q 60 50 52 35 Q 60 48 68 60" fill="none" stroke="currentColor" strokeWidth="4.5" />
-                <path d="M 52 45 Q 38 35 42 25 Q 52 30 52 45 Z" fill="currentColor" />
-                <path d="M 62 55 Q 78 45 72 35 Q 62 40 62 55 Z" fill="currentColor" />
-                <path d="M 40 80 Q 60 95 80 80" fill="none" stroke="currentColor" strokeWidth="4" />
-              </svg>
-            </div>
-
-            <div className="text-center space-y-2 pb-12">
-              <div className="border-t border-slate-300 w-48 mx-auto my-3"></div>
-              <p className="text-sm text-slate-600 font-bold">PROPIEDAD DE:</p>
-              <p className="text-lg text-slate-800 font-serif font-extrabold tracking-wider border-b border-dashed border-slate-400 w-64 h-8 mx-auto"></p>
-            </div>
-            
             <div className="html2pdf__page-break"></div>
           </div>
-
-          {/* Páginas interiores del PDF */}
-          {Object.keys(PROGRAM_DATA).map((dayKey) => {
-            const day = PROGRAM_DATA[dayKey];
-            const hasNotes = day.talks.some(talk => notes[talk.id] && notes[talk.id].trim().length > 0);
-            if (exportMode === 'notes-only' && !hasNotes) return null;
-
-            return (
-              <div key={dayKey} className="space-y-8 py-4">
-                <div className="border-b-4 border-amber-800 pb-3 flex justify-between items-end">
-                  <div>
-                    <span className="text-xs uppercase tracking-wider text-amber-800 font-black">{day.dayName.toUpperCase()}</span>
-                    <h2 className="text-2xl font-serif font-bold text-slate-900 leading-tight">{day.theme}</h2>
-                    <p className="text-xs text-slate-500 mt-1">Texto clave: {day.text}</p>
-                  </div>
-                  <div className="text-right text-xs text-slate-400 italic">Asamblea Regional 2026</div>
-                </div>
-
-                <div className="space-y-6">
-                  {day.talks.map((talk) => {
-                    const noteText = notes[talk.id];
-                    const speakerName = speakers[talk.id];
-                    
-                    if (exportMode === 'notes-only' && (!noteText || noteText.trim().length === 0)) return null;
-
-                    return (
-                      <div key={talk.id} className="p-4 bg-slate-50/50 rounded border border-slate-200 space-y-2 break-inside-avoid">
-                        <div className="flex justify-between items-start gap-4 border-b border-slate-200 pb-1.5">
-                          <div>
-                            {talk.isSeries && (
-                              <span className="text-[10px] font-bold text-amber-800 uppercase block">
-                                {talk.seriesTitle}
-                              </span>
-                            )}
-                            <h3 className="font-serif font-bold text-sm text-slate-900">{talk.title}</h3>
-                            <span className="text-[10px] text-indigo-600 font-bold tracking-wide">
-                              {talk.time} {talk.verse && `• ${talk.verse}`}
-                            </span>
-                          </div>
-                          {speakerName && (
-                            <span className="text-xs bg-slate-200 px-2 py-0.5 rounded font-bold text-slate-700">
-                              Orador: {speakerName}
-                            </span>
-                          )}
-                        </div>
-                        
-                        <RenderFormattedNotes text={noteText} isPdf={true} />
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div className="html2pdf__page-break"></div>
-              </div>
-            );
-          })}
-
         </div>
       </div>
 
-      {/* MODAL DE DESCARGAS */}
+      {/* MODAL DESCARGAS */}
       {showPdfGuide && (
         <div className="fixed inset-0 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 z-50 print:hidden">
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
@@ -1008,173 +952,76 @@ export default function App() {
               <div className="flex items-center gap-2">
                 <span className="text-2xl">📥</span>
                 <div>
-                  <h3 className="font-bold text-slate-900 text-lg">Descarga de Apuntes Directa</h3>
-                  <p className="text-xs text-slate-500">Genera y descarga tus apuntes de forma inmediata en tu equipo</p>
+                  <h3 className="font-bold text-slate-900 text-lg">Descarga de Apuntes</h3>
+                  <p className="text-xs text-slate-500">Obtén tu copia en PDF o formato TXT</p>
                 </div>
               </div>
-              <button 
-                onClick={() => setShowPdfGuide(false)}
-                className="text-slate-400 hover:text-slate-600 text-lg font-bold"
-              >
-                ✕
-              </button>
+              <button onClick={() => setShowPdfGuide(false)} className="text-slate-400 hover:text-slate-600 text-lg font-bold">✕</button>
             </div>
 
-            <div className="space-y-4 my-4">
-              <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs">
-                <span className="font-bold text-slate-700 block mb-2">📋 Configuración para el archivo PDF:</span>
-                <div className="space-y-2">
-                  <label className="flex items-start gap-2.5 cursor-pointer">
-                    <input 
-                      type="radio" 
-                      name="exportMode" 
-                      value="all" 
-                      checked={exportMode === 'all'} 
-                      onChange={() => setExportMode('all')}
-                      className="mt-0.5"
-                    />
-                    <div>
-                      <strong className="text-slate-800">Cuaderno Completo (Recomendado)</strong>
-                      <p className="text-[10px] text-slate-500">Exporta los 3 días completos con renglones en los discursos vacíos.</p>
-                    </div>
-                  </label>
-                  <label className="flex items-start gap-2.5 cursor-pointer">
-                    <input 
-                      type="radio" 
-                      name="exportMode" 
-                      value="notes-only" 
-                      checked={exportMode === 'notes-only'} 
-                      onChange={() => setExportMode('notes-only')}
-                      className="mt-0.5"
-                    />
-                    <div>
-                      <strong className="text-slate-800">Solo mis apuntes escritos</strong>
-                      <p className="text-[10px] text-slate-500">Exporta únicamente las partes donde hayas escrito notas.</p>
-                    </div>
-                  </label>
-                </div>
-              </div>
-
-              <div className="p-3 border rounded-xl bg-indigo-50 border-indigo-200 hover:bg-indigo-100/50 transition flex items-start gap-3">
-                <div className="text-3xl mt-0.5">📂</div>
-                <div className="flex-1">
-                  <h4 className="font-bold text-indigo-950 text-xs sm:text-sm flex items-center gap-2">
-                    Descargar en Archivo PDF Directo
-                    <span className="bg-emerald-500 text-white text-[9px] px-1.5 py-0.5 rounded-full font-bold font-sans">NUEVO</span>
-                  </h4>
-                  <p className="text-[11px] text-indigo-800 leading-tight mt-0.5">
-                    Convierte directamente tus notas a un archivo PDF diseñado profesionalmente.
-                  </p>
-                  <button
-                    onClick={downloadDirectPDF}
-                    disabled={pdfGenerating}
-                    className="mt-3 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white text-xs font-bold px-4 py-1.5 rounded shadow-md flex items-center gap-1"
-                  >
-                    {pdfGenerating ? 'Procesando Documento...' : 'Descargar PDF Directo'}
-                  </button>
-                </div>
-              </div>
-
-              <div className="p-3 border rounded-xl bg-emerald-50 border-emerald-200 hover:bg-emerald-100/50 transition flex items-start gap-3">
-                <div className="text-3xl mt-0.5">📄</div>
-                <div className="flex-1">
-                  <h4 className="font-bold text-emerald-950 text-xs sm:text-sm">Descargar como Bloc de Notas (.txt)</h4>
-                  <p className="text-[11px] text-emerald-800 leading-tight mt-0.5">
-                    Descarga rápida en un formato de texto simple compatible con cualquier dispositivo.
-                  </p>
-                  <button
-                    onClick={downloadAsTxt}
-                    className="mt-2 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold px-3 py-1.5 rounded shadow"
-                  >
-                    Descargar archivo TXT ahora
-                  </button>
-                </div>
-              </div>
-
-              <div className="p-3 border rounded-xl bg-amber-50 border-amber-200 hover:bg-amber-100/50 transition flex items-start gap-3">
-                <div className="text-3xl mt-0.5">💾</div>
-                <div className="flex-1">
-                  <h4 className="font-bold text-amber-950 text-xs sm:text-sm">Respaldar / Restaurar datos</h4>
-                  <p className="text-[11px] text-amber-800 leading-tight mt-0.5">
-                    Exporta un archivo JSON de respaldo para poder cargar tus notas en otros teléfonos.
-                  </p>
-                  <div className="flex gap-2 mt-2">
-                    <button
-                      onClick={downloadBackup}
-                      className="bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-bold px-2 py-1 rounded shadow"
-                    >
-                      Exportar Copia (.json)
-                    </button>
-                    <label className="bg-slate-700 hover:bg-slate-800 text-white text-[10px] font-bold px-2 py-1 rounded shadow cursor-pointer text-center">
-                      Importar Copia
-                      <input
-                        type="file"
-                        accept=".json"
-                        onChange={importBackup}
-                        className="hidden"
-                      />
-                    </label>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-
-            <div className="flex gap-3 mt-6 border-t pt-4">
+            <div className="space-y-3">
               <button
-                onClick={() => setShowPdfGuide(false)}
-                className="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 rounded-xl text-xs transition text-center"
+                onClick={downloadDirectPDF}
+                disabled={pdfGenerating}
+                className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 text-white font-bold py-2.5 rounded-xl text-xs transition shadow flex justify-center items-center gap-2"
               >
-                Cerrar Ventana
+                {pdfGenerating ? 'Procesando Documento...' : 'Descargar PDF Directo'}
+              </button>
+
+              <button
+                onClick={downloadAsTxt}
+                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs transition shadow"
+              >
+                Descargar Texto Plano (.txt)
+              </button>
+
+              <button
+                onClick={downloadBackup}
+                className="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-2.5 rounded-xl text-xs transition shadow"
+              >
+                Exportar Copia (.json)
               </button>
             </div>
+
+            <button
+              onClick={() => setShowPdfGuide(false)}
+              className="w-full mt-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 rounded-xl text-xs transition text-center"
+            >
+              Cerrar
+            </button>
           </div>
         </div>
       )}
 
-      {/* CONFIRMACIÓN DE REINICIO */}
+      {/* MODAL CONFIRMACIÓN BORRADO */}
       {showResetConfirm && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50 print:hidden">
-          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-red-100">
+          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl">
             <div className="text-center space-y-3">
-              <div className="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-2xl mx-auto">
-                ⚠️
-              </div>
-              <h3 className="font-bold text-slate-900 text-base">¿Borrar todos tus apuntes?</h3>
-              <p className="text-xs text-slate-500">
-                Esta acción borrará permanentemente todos los apuntes de los 3 días guardados en tu navegador.
-              </p>
+              <span className="text-3xl">⚠️</span>
+              <h3 className="font-bold text-slate-900 text-base">¿Borrar todos los apuntes?</h3>
+              <p className="text-xs text-slate-500">Esta acción borrará tus datos guardados localmente.</p>
             </div>
 
             <div className="flex gap-3 mt-6">
-              <button
-                onClick={() => setShowResetConfirm(false)}
-                className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 rounded-lg text-xs transition"
-              >
-                Cancelar
-              </button>
-              <button
-                onClick={confirmReset}
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded-lg text-xs transition"
-              >
-                Sí, borrar todo
-              </button>
+              <button onClick={() => setShowResetConfirm(false)} className="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 rounded-lg text-xs">Cancelar</button>
+              <button onClick={confirmReset} className="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2 rounded-lg text-xs">Sí, borrar</button>
             </div>
           </div>
         </div>
       )}
 
-      {/* TOAST FLOTANTE */}
+      {/* TOAST */}
       {toastMessage && (
-        <div className="fixed bottom-4 right-4 bg-slate-950 text-emerald-400 text-xs px-3 py-2 rounded shadow-2xl flex items-center gap-2 border border-slate-800 animate-bounce print:hidden z-50">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <div className="fixed bottom-4 right-4 bg-slate-950 text-emerald-400 text-xs px-3 py-2 rounded shadow-2xl flex items-center gap-2 border border-slate-800 animate-bounce z-50">
+          <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
           {toastMessage}
         </div>
       )}
 
-      {/* PIE DE PÁGINA */}
-      <footer className="bg-slate-950 text-slate-500 py-4 text-center text-[10px] print:hidden">
-        <p>Estudio de la Biblia • Asamblea Regional 2026 • “Felices para siempre”</p>
+      {/* FOOTER */}
+      <footer className="bg-slate-950 text-slate-500 py-3 text-center text-[10px] print:hidden">
+        <p>Asamblea Regional 2026 • “Felices para siempre”</p>
       </footer>
     </div>
   );
